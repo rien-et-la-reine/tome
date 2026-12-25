@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1.0"
+      "sch_revision": "F"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -519,8 +519,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -651,7 +651,7 @@
         "uuid": "2c6baa8c-bfd7-43e4-8688-255743ea3ca6"
       }
     ],
-    "used_designators": "#PWR1-3,#PWR251-252,C1-2,R1,R220,U1-2",
+    "used_designators": "D203-211,#PWR1-3,#PWR225,#PWR230-234,#PWR237-241,#PWR251-252,#PWR500,#PWR507-510,#PWR512-543,#PWR545-584,#PWR901-906,C1-2,C204-205,C208-245,J201-206,R1,R210,R213-216,R220-233,R235-264,#FLG500-503,U1-2,U204-208,F201,L201-203,Q201,Q203-206,SW201-203,Y201",
     "variants": []
   },
   "sheets": [
@@ -676,12 +676,8 @@
       "screen_left"
     ],
     [
-      "48ca1010-2b1c-4f07-a9f5-ed8eedc71556",
-      "encoder_daughter_1"
-    ],
-    [
-      "d5b80208-5d77-4b07-9258-437f20b1fbbd",
-      "encoder_daughter_2"
+      "9d4c2b1e-6f3a-4b88-9c12-e0f4a7b8c501",
+      "encoder_module"
     ]
   ],
   "text_variables": {},

@@ -6,48 +6,58 @@
 	(paper "A5")
 	(title_block
 		(title "Tome")
-		(date "2026-02-09")
-		(rev "1.0")
+		(date "2026-12-24")
+		(rev "F")
 		(company "rien+la_reine;")
 		(comment 3 "SPDX-FileCopyrightText: 2026 Harsh Patel")
 		(comment 4 "SPDX-License-Identifier: CERN-OHL-S-2.0")
 	)
 	(lib_symbols)
-	(text "RIGHT\nmicrocontroller\nUSB-C port\nSD card\nrotary encoder 1\nbattery"
+	(text "RIGHT\nRP2354B + 8MB PSRAM\nUSB-C + BQ25186 + TPS63802\nRV-3028-C7 RTC + 5V boost\nSD card\nright e-paper panel\nencoder slot\n40 pin hinge FPC"
 		(exclude_from_sim no)
-		(at 146.812 57.912 0)
+		(at 104.775 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "402ef250-83a2-490b-9e09-b9c4dd4889c4")
+		(uuid "14b111be-d8f4-4269-a866-c3fbea75101d")
 	)
-	(text "LEFT\naudio stuff\nrotary encoder 2\napp switch"
+	(text "REV F:\n- RP2354B + APS6404L 8MB QSPI PSRAM (CS1)\n- 4 layer PCBs: L1 parts/crit, L2 GND, L3 power/slow, L4 GND\n- on/hold switch + BQ25186 (I2C) + TPS63802 +\n  TPS7A2033 + TPS610997\n- passive 5.1k CC1/CC2, TUSB320 dropped to save\n  ~70uA sleep current\n- RV-3028-C7 RTC (43B EEPROM + 1Hz EXTCOMIN, TCE=0)\n- e-paper FPCs on the main boards (25V 0805 boost caps)\n- outer LS032B7DD02 memory LCD\n- standalone encoder module (10 pin JST SH, MOD_ID)\n- 40 pin 0.5mm mirror-symmetric hinge FPC, HP_MIC\n  between GNDs (J204 pin 37)"
 		(exclude_from_sim no)
-		(at 57.404 55.372 0)
+		(at 14.224 105.664 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left top)
 		)
-		(uuid "47f59dd4-9598-400e-9739-09a53683722b")
+		(uuid "2d7ad0b2-160c-46c5-9f7f-b64039476310")
 	)
-	(text "TODO:\n- RP2350A + external flash and PSRAM -> RP2354B + external PSRAM\n- breakout power rail and a couple spare pins to encoder daughter as well\n- display 3 (outer side memory LCD/MIP)\n- hardware lid close sensor\n- PCB 4 layers\n- no screen daughterboards, FPC connector on \n  control/peripheral boards directly\n- encoders connect to main/peripheral with proper connector, \n  not header, mechanical mounting done seperately \n  (either with brackets or inner frame) -> do not mount to outer case\n- power circuits rework"
+	(text "LEFT\nTPS7A2033 + PCM5102A + PAM8908\nCTIA jack + inline mic remote\nLS032B7DD02 memory LCD\nleft e-paper panel\nencoder slot\n40 pin hinge FPC"
 		(exclude_from_sim no)
-		(at 13.462 117.856 0)
+		(at 45.085 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
 		)
-		(uuid "5764d2af-0233-4242-aab5-6b76eb51e720")
+		(uuid "606df414-84da-41cc-988c-74f949527e28")
+	)
+	(text "MODULE\nrotary encoder\n10nF RC debounce\nMOD_ID resistor\n10 pin JST SH cable"
+		(exclude_from_sim no)
+		(at 164.465 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "777b0c4f-f389-4d43-b796-3dae542b9259")
 	)
 	(image
-		(at 189.23 111.76)
+		(at 189.4 111.9)
 		(scale 0.0999994)
-		(uuid "c5088b31-8f90-4158-bf91-5b7b24cd3ebc")
+		(uuid "90d2468d-4da7-4c73-8d0e-446de71dde50")
 		(data "iVBORw0KGgoAAAANSUhEUgAAApIAAAKSCAYAAABhiDtmAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAA"
 			"GXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAIABJREFUeJzs3XecXXWd//HX904y"
 			"KfQiSJOiIoKIgh0LqCuKyu7iRiUhCMiy7rqoP13X3bUE6+LaKUIgISQCahRE6b036b0LhF5CgGRS"
@@ -385,8 +395,8 @@
 		)
 	)
 	(sheet
-		(at 24.13 21.59)
-		(size 71.12 73.66)
+		(at 17.78 22.86)
+		(size 54.61 66.04)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -401,7 +411,7 @@
 		)
 		(uuid "4b9dfd30-3edd-45e8-9d67-c2ad4f519ba5")
 		(property "Sheetname" "peripheral_side"
-			(at 24.13 20.8784 0)
+			(at 17.78 22.1484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -412,7 +422,7 @@
 			)
 		)
 		(property "Sheetfile" "peripheral_mainboard.kicad_sch"
-			(at 24.13 95.7086 0)
+			(at 17.78 89.4846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -431,8 +441,8 @@
 		)
 	)
 	(sheet
-		(at 110.49 21.59)
-		(size 72.39 73.66)
+		(at 77.47 22.86)
+		(size 54.61 66.04)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -447,7 +457,7 @@
 		)
 		(uuid "70ad74b6-7d6e-42de-a92a-6cae4a86bd4c")
 		(property "Sheetname" "control_side"
-			(at 110.49 20.8784 0)
+			(at 77.47 22.1484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -458,7 +468,7 @@
 			)
 		)
 		(property "Sheetfile" "control_mainboard.kicad_sch"
-			(at 110.49 95.6746 0)
+			(at 77.47 89.4846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -472,6 +482,52 @@
 			(project "Tome"
 				(path "/2c6baa8c-bfd7-43e4-8688-255743ea3ca6"
 					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 137.16 22.86)
+		(size 54.61 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9d4c2b1e-6f3a-4b88-9c12-e0f4a7b8c501")
+		(property "Sheetname" "encoder_module"
+			(at 137.16 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "encoder_daugtherboard.kicad_sch"
+			(at 137.16 89.4846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Tome"
+				(path "/2c6baa8c-bfd7-43e4-8688-255743ea3ca6"
+					(page "6")
 				)
 			)
 		)

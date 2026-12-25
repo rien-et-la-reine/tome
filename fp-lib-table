@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Tome")(type "KiCad")(uri "${KIPRJMOD}/Tome.pretty")(options "")(descr "Tome Rev F project footprints"))
+)

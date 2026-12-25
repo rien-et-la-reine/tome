@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Tome")(type "KiCad")(uri "${KIPRJMOD}/Tome.kicad_sym")(options "")(descr "Tome Rev F project symbols"))
+)
