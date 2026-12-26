@@ -13,7 +13,7 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 - SD card-detect and write-protect are in series: both switches close for an inserted, writable card. A locked card reads as "no card" by design so the device never runs without bookmark/checkpoint persistence. R249 (DNP) bypasses write-protect if ever needed.
 - J204 is the 40-pin hinge connector (`F.Cu`, left edge facing `-X`). Power is mirror-symmetric (pin k and pin 41-k), and J301 on the peripheral board is wired 41-k so an untwisted flat FPC across two `F.Cu` boards mates every signal straight across.
 - Series damping resistors R257-R262 and R264 (33R on clocks/MOSI/DIN, 100R on DAC_XSMT/EN_AUDIO) sit at the driving end of hinge outputs for signal integrity.
-- J206 is the main encoder module slot with mirror-symmetric power (`1 & 10 = GND`, `2 & 9 = +3V3`) and `SRV05-4` ESD protection (`D210`/`D211`). MOD1_ID is a resistor divider: 10k 1% pull-up here, resistor to ground on the module.
+- J206 is the main encoder module slot with mirror-symmetric power (`1 & 10 = GND`, `2 & 9 = +3V3`) and `SRV05-4` ESD protection (`D210`/`D211`). MOD1_ID is a resistor divider: 100k 1% pull-up here, resistor to ground on the module.
 
 ## Known open items
 
@@ -302,6 +302,9 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 | C243 | 100n | `SD_3V3` | `GND` | C_0402_1005Metric | yes |
 | C244 | 100n | `SD_CD` | `GND` | C_0402_1005Metric | yes |
 | C245 | 100n | `MOD1_ID` | `GND` | C_0402_1005Metric | yes |
+| C246 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
+| C247 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
+| C248 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | D209 | PESD5V0S1BL | `SD_CD` | `GND` | D_SOD-882 | yes |
 | L201 | 3.3u | `Net-(U1-VREG_LX)` | `+1V1` | L_Abracon_AOTA-B201610S_2016Metric | yes |
 | R1 | 1k | `GND` | `Net-(R1-Pad2)` | R_0402_1005Metric | yes |
@@ -319,8 +322,8 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 | R252 | 47k | `SD_3V3` | `SD_D2` | R_0402_1005Metric | yes |
 | R253 | 47k | `SD_3V3` | `SD_D3` | R_0402_1005Metric | yes |
 | R254 | 47k | `SD_3V3` | `SD_CMD` | R_0402_1005Metric | yes |
-| R255 | 47k | `+3V3` | `SD_CD` | R_0402_1005Metric | yes |
-| R256 | 10k 1% | `+3V3` | `MOD1_ID` | R_0402_1005Metric | yes |
+| R255 | 470k | `+3V3` | `SD_CD` | R_0402_1005Metric | yes |
+| R256 | 100k 1% | `+3V3` | `MOD1_ID` | R_0402_1005Metric | yes |
 | R257 | 33R | `I2S_BCK` | `H_I2S_BCK` | R_0402_1005Metric | yes |
 | R258 | 33R | `I2S_LRCK` | `H_I2S_LRCK` | R_0402_1005Metric | yes |
 | R259 | 100R | `DAC_XSMT` | `H_DAC_XSMT` | R_0402_1005Metric | yes |
@@ -336,7 +339,7 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 Every connection in the whole design for each net this section touches. GND is omitted.
 
 - `+1V1`: C217.1, C218.1, C219.1, C220.1, C221.1, L201.2, U1.10, U1.32, U1.51, U1.65
-- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, Q204.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
+- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, Q204.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
 - `5V_MIP`: C239.1, C240.1, C303.1, C331.1, C332.1, J204.20, J204.21, J301.20, J301.21, J303.6, J303.7, J303.8, R245.1, U207.2
 - `BOOT`: R210.2, U1.75
 - `DAC_XSMT`: R259.1, U1.38

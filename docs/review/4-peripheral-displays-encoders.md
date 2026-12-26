@@ -7,7 +7,7 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 - Both mainboards place components on `F.Cu` (the face opposite the flush inward-facing e-paper panels). Across the clamshell hinge, `J204` (`F.Cu`, left edge facing `-X`) mates via a flat untwisted 40-pin FPC/FFC with `J301` (`F.Cu`, right edge facing `+X`), so `J301` is wired **`41 - k`** relative to `J204` (see the hinge table below).
 - `J303` is the outward-facing Sharp `LS032B7DD02` (`LD-29205C` Table 8-1 verified: `1:SCLK, 2:SI, 3:SCS, 4:EXTCOMIN, 5:DISP, 6:VDDA, 7:VDD, 8:EXTMODE, 9:VSS, 10:VSSA`). Mounted on `F.Cu` at `0 deg` (`Hirose_FH34SRJ-10S-0.5SH`, mouth at `+Y` bottom) with the LCD's short FPC folded 180 deg back under the LCD/frame recess into `J303`.
 - `J401`/`J501` are 24-pin bottom-contact `Hirose_FH12-24S-0.5SH` connectors on `F.Cu` at `0 deg` (`MP` grounded) for `GDEH0576T81` e-paper panels (`SSD2677` controller). Each panel sits reading-face-down against `B.Cu` with its FPC wrapped 180 deg around the bottom edge onto `F.Cu`, keeping Pin 1 on the left (`-X`) and flipping the gold fingers face-down onto `F.Cu`'s bottom contacts. Both panels stay on `+3V3` (deep sleep ~1 uA).
-- `J304` is the single encoder module port on the `ENC2`/`MOD2` bus, with `D305`/`D306` (`SRV05-4`) ESD protection. The cable reaches either module position in the case; only one module is fitted.
+- `J304` is the single encoder module port on the `ENC2`/`MOD2` bus, with `D305`/`D306` (`SRV05-4`) ESD protection. Each half of the device has one encoder module: `J206` serves the control half and `J304` the peripheral half.
 - Encoder slots (`J206`, `J304`) and the encoder module (`J601`) use mirror-symmetric power (`1 & 10 = GND`, `2 & 9 = +3V3`) so neither cable style can short power, and `J601` wires its signals in **`11 - k`** (`10..1`) order so standard off-the-shelf flat untwisted same-side 10-pin JST-SH cables work directly (see the encoder cable table below).
 - Encoder lines have 10k pull-ups and a `10k / 10 nF` RC filter on the module. `J602` (`SM03B-SRSS-TB`, fitted on the standard main module) matches the Raspberry Pi Debug Probe 3-pin UART cable (`1:MOD_IO1 [TX], 2:GND, 3:MOD_IO2 [RX]`).
 
@@ -179,9 +179,9 @@ Footprint: `Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal`
 - 24 (Pin_24_24): `Net-(J501-Pin_24)`
 - MP (MountPin_MP): `GND`
 
-### J601: SM10B-SRSS-TB
+### J601: BM10B-SRSS-TB
 
-Footprint: `Connector_JST:JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal`
+Footprint: `Connector_JST:JST_SH_BM10B-SRSS-TB_1x10-1MP_P1.00mm_Vertical`
 
 - 1 (Pin_1_1): `GND`
 - 2 (Pin_2_2): `+3V3`
@@ -220,9 +220,9 @@ Footprint: `Package_TO_SOT_SMD:SOT-323_SC-70`
 - 2 (S_2): `/peripheral_side/screen_left/RESE`
 - 3 (D_3): `Net-(D501-A)`
 
-### SW601: EC11E
+### SW601: PEC11L
 
-Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`
+Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` (the Bourns PEC11L uses the same pin pattern)
 
 - S1 (S1_S1): `/encoder_module/ENC_SW_RAW`
 - S2 (S2_S2): `GND`
@@ -273,7 +273,7 @@ Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`
 | L501 | 47uH | `+3V3` | `Net-(D501-A)` | L_APV_ANR3015 | yes |
 | R313 | 100k | `MIP_CS` | `GND` | R_0402_1005Metric | yes |
 | R314 | 100k | `MIP_DISP` | `GND` | R_0402_1005Metric | yes |
-| R315 | 10k 1% | `+3V3` | `MOD2_ID` | R_0402_1005Metric | yes |
+| R315 | 100k 1% | `+3V3` | `MOD2_ID` | R_0402_1005Metric | yes |
 | R401 | 1M | `GND` | `/control_side/screen_right/GDR` | R_0805_2012Metric | yes |
 | R402 | 2.2 | `/control_side/screen_right/RESE` | `GND` | R_0603_1608Metric | yes |
 | R501 | 1M | `GND` | `/peripheral_side/screen_left/GDR` | R_0805_2012Metric | yes |
@@ -284,13 +284,13 @@ Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`
 | R604 | 10k | `/encoder_module/ENC_A_RAW` | `ENC_A` | R_0402_1005Metric | yes |
 | R605 | 10k | `/encoder_module/ENC_B_RAW` | `ENC_B` | R_0402_1005Metric | yes |
 | R606 | 10k | `/encoder_module/ENC_SW_RAW` | `ENC_SW` | R_0402_1005Metric | yes |
-| R607 | 10k 1% | `MOD_ID` | `GND` | R_0402_1005Metric | yes |
+| R607 | 100k 1% | `MOD_ID` | `GND` | R_0402_1005Metric | yes |
 
 ## Nets
 
 Every connection in the whole design for each net this section touches. GND is omitted.
 
-- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, Q204.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
+- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, Q204.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
 - `/control_side/screen_right/GDR`: J401.2, Q401.1, R401.2
 - `/control_side/screen_right/PREVGH`: C408.2, D401.1, J401.21
 - `/control_side/screen_right/PREVGL`: C410.2, D403.2, J401.23
