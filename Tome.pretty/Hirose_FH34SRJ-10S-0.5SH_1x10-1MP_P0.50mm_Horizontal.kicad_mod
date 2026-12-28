@@ -1,0 +1,334 @@
+(footprint "Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Hirose FH34SRJ, FFC/FPC connector, FH34SRJ-10S-0.5SH, 10 Pins per row, top and bottom contacts, back-flip actuator, pin 1 on the left, counted the other way round from the Hirose drawing (https://www.hirose.com/en/product/p/CL0580-1251-5-50)")
+	(tags "connector Hirose FH34 horizontal dual-contact")
+	(property "Reference" "REF**"
+		(at 0 -3.5 0)
+		(layer "F.SilkS")
+		(uuid "978fddb7-9b3d-4f9b-a6fd-2571a8f607af")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal"
+		(at 0 3.3 0)
+		(layer "F.Fab")
+		(uuid "30c4728e-13b0-461c-87de-a15c4093c6e0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ec5d65b9-e794-4819-af6b-795be1ece01e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "47bad6dc-0a51-462f-a21e-518d657789b9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.61 -2.11)
+		(end -3.61 0.59)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "01fc6a7d-0268-4d40-86af-fff49a7211f0")
+	)
+	(fp_line
+		(start -3.61 1.91)
+		(end 3.61 1.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "71ed7d99-9d0a-4b49-8ece-aa7dd85085d5")
+	)
+	(fp_line
+		(start -2.7 -2.11)
+		(end -3.61 -2.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "56e38e34-84a8-47cf-950b-34df7cd8aa7f")
+	)
+	(fp_line
+		(start -1.8 -2.11)
+		(end 3.61 -2.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5d6d7b46-ba85-45ca-bbb3-ee0918b9295a")
+	)
+	(fp_line
+		(start 3.61 -2.11)
+		(end 3.61 0.59)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "05520564-3bd0-4c70-b988-71615c8c3385")
+	)
+	(fp_poly
+		(pts
+			(xy -2.25 -2.07) (xy -2.45 -2.36) (xy -2.05 -2.36)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "e52c81c6-07db-4d61-85d0-90ce15a5f96e")
+	)
+	(fp_rect
+		(start -4 -2.5)
+		(end 4 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e7eb2912-6f58-4d60-bf2e-4db02927679f")
+	)
+	(fp_line
+		(start -3.5 -1.1)
+		(end -3.3 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d525664f-89b9-4448-aabc-98bd14d49a53")
+	)
+	(fp_line
+		(start -3.5 1.8)
+		(end -3.5 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ced9eb34-0276-42b4-9606-e7bb6098fba2")
+	)
+	(fp_line
+		(start -3.3 -2)
+		(end 3.3 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3809fc56-00a6-4601-981b-b684f771d2af")
+	)
+	(fp_line
+		(start -3.3 -1.1)
+		(end -3.3 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fbf1fd17-242e-4ad6-b033-be644aaf0d56")
+	)
+	(fp_line
+		(start -2.75 -2)
+		(end -2.25 -1.2929)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0b768ae7-3480-49c3-a1fe-f9bf44be685b")
+	)
+	(fp_line
+		(start -2.25 -1.2929)
+		(end -1.75 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7999132b-decd-4ab9-abbd-5d7ad72bcff5")
+	)
+	(fp_line
+		(start 3.3 -2)
+		(end 3.3 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9c708e2e-fa5b-49b1-89f0-514eee22fb5a")
+	)
+	(fp_line
+		(start 3.3 -1.1)
+		(end 3.5 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "feb37150-4c5a-439a-a24c-9bf4f2e83d0f")
+	)
+	(fp_line
+		(start 3.5 -1.1)
+		(end 3.5 1.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ff33f990-c572-47ca-ac38-f8d9d030209e")
+	)
+	(fp_line
+		(start 3.5 1.8)
+		(end -3.5 1.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f5c0b1ec-2650-4fb3-b8da-7bd6696d1ed7")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0.35 0)
+		(layer "F.Fab")
+		(uuid "d0057ce3-e4d6-4271-9c76-6f011ca403bc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.25 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "e8454389-b767-423a-a97e-4ec0df8baf7a")
+	)
+	(pad "2" smd roundrect
+		(at -1.75 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "ab6190cb-5977-4cea-81ce-137f65bb6388")
+	)
+	(pad "3" smd roundrect
+		(at -1.25 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "c19be33a-75a8-46e9-a27a-3cda7f397803")
+	)
+	(pad "4" smd roundrect
+		(at -0.75 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "2b94a2af-8a39-401d-813e-7e33eb0038bf")
+	)
+	(pad "5" smd roundrect
+		(at -0.25 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "c1497eab-fd6e-44de-ae04-99a139696d97")
+	)
+	(pad "6" smd roundrect
+		(at 0.25 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "318442fa-256c-4e1e-9946-e4ba787398c6")
+	)
+	(pad "7" smd roundrect
+		(at 0.75 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "f06dbb40-5079-42f6-8a3f-2a632435fd5b")
+	)
+	(pad "8" smd roundrect
+		(at 1.25 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "cd2a7b17-af6f-49c7-9ff8-c58f4641052e")
+	)
+	(pad "9" smd roundrect
+		(at 1.75 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "9be949f6-3aae-45fc-bfdd-fbccad4558ae")
+	)
+	(pad "10" smd roundrect
+		(at 2.25 -1.25)
+		(size 0.3 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "0cb78a61-799b-431d-9939-cbca2d42933f")
+	)
+	(pad "MP" smd roundrect
+		(at -3.25 1.25)
+		(size 0.4 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "3a92bb93-84d1-4e14-a127-155a799147af")
+	)
+	(pad "MP" smd roundrect
+		(at 3.25 1.25)
+		(size 0.4 0.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "7bd2d310-4cf4-46ec-b1b8-6c8a0dcb0d12")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_FFC-FPC.3dshapes/Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

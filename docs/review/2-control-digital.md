@@ -87,7 +87,7 @@ Footprint: `Tome:SD_Hirose_DM1AA_SF_PEJ82`
 
 ### J204: FH34SRJ-40S-0.5SH
 
-Footprint: `Tome:Hirose_FH34SRJ-40S-0.5SH`
+Footprint: `Tome:Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal`
 
 - 1 (Pin_1_1): `GND`
 - 2 (Pin_2_2): `SYS`
@@ -426,7 +426,7 @@ Every connection in the whole design for each net this section touches. GND is o
 
 Positions and sizes in mm, top view, Y pointing down.
 
-### Hirose_FH34SRJ-40S-0.5SH
+### Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal
 
 - 1: at (-9.750, -1.25), size 0.30 x 0.80
 - 2: at (-9.250, -1.25), size 0.30 x 0.80

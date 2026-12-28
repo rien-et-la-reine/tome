@@ -106,7 +106,7 @@ Footprint: `Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN`
 
 ### U204: BQ25628ERYKR
 
-Footprint: `Tome:TI_WQFN-HR-18_3x2.5mm_RYK`
+Footprint: `Tome:Texas_RYK0018A_WQFN-HR-18_3x2.5mm_P0.4mm`
 
 - 1 (BTST_1): `Net-(U204-BTST)`
 - 2 (REGN_2): `Net-(U204-REGN)`
@@ -129,7 +129,7 @@ Footprint: `Tome:TI_WQFN-HR-18_3x2.5mm_RYK`
 
 ### U205: TPS63802DLAR
 
-Footprint: `Tome:TI_VSON-HR-10_3x2mm_DLA`
+Footprint: `Tome:Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm`
 
 - 1 (EN_1): `Net-(U205-EN)`
 - 2 (MODE_2): `GND`
@@ -295,7 +295,7 @@ Every connection in the whole design for each net this section touches. GND is o
 
 Positions and sizes in mm, top view, Y pointing down.
 
-### TI_VSON-HR-10_3x2mm_DLA
+### Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm
 
 - 1: at (-0.9, -1), size 0.6 x 0.25
 - 2: at (-0.9, -0.5), size 0.6 x 0.25
@@ -308,7 +308,7 @@ Positions and sizes in mm, top view, Y pointing down.
 - 9: at (0.75, -0.5), size 0.9 x 0.25
 - 10: at (0.75, -1), size 0.9 x 0.25
 
-### TI_WQFN-HR-18_3x2.5mm_RYK
+### Texas_RYK0018A_WQFN-HR-18_3x2.5mm_P0.4mm
 
 From TI drawing 4226526/A. There is no thermal pad. Pads 1, 5, 10 and 14 are L-shaped, given as their two bars.
 

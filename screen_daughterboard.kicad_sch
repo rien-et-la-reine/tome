@@ -3799,7 +3799,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Tome:Hirose_FH34SRJ-24S-0.5SH"
+		(property "Footprint" "Tome:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
 			(at 63.5 73.66 0)
 			(hide yes)
 			(show_name no)

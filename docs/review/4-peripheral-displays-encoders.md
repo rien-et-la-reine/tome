@@ -5,8 +5,8 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 ## Design intent
 
 - Both mainboards place components on `F.Cu` (the face pointing away from the e-paper panels, which are taped to separate backing plates). Across the clamshell hinge, `J204` (`F.Cu`, left edge facing `-X`) mates via a flat untwisted 40-pin FPC/FFC with `J301` (`F.Cu`, right edge facing `+X`), so `J301` is wired **`41 - k`** relative to `J204` (see the hinge table below).
-- `J303` is the outward-facing Sharp `LS032B7DD02` (`LD-29205C` Table 8-1 verified: `1:SCLK, 2:SI, 3:SCS, 4:EXTCOMIN, 5:DISP, 6:VDDA, 7:VDD, 8:EXTMODE, 9:VSS, 10:VSSA`). It sits above the LCD on `F.Cu` at `0 deg` (`Hirose_FH34SRJ-10S-0.5SH`, opening at `+Y`, facing the LCD). The LCD is mounted with its cable pointing up, straight into `J303` without a fold.
-- `J401`/`J501` are 24-pin dual-contact `Tome:Hirose_FH34SRJ-24S-0.5SH` connectors (`1.0 mm` tall, top + bottom contacts, `MP` grounded) on `F.Cu` at `±90 deg` along the outer vertical edges for `GDEH0576T81` e-paper panels (`SSD2677` controller) in portrait orientation. The footprint is numbered from the right (as Hirose draws it), which matches the panel tail once it wraps behind the board. Both panels stay on `+3V3` (deep sleep ~1 uA).
+- `J303` is the outward-facing Sharp `LS032B7DD02` (`LD-29205C` Table 8-1 verified: `1:SCLK, 2:SI, 3:SCS, 4:EXTCOMIN, 5:DISP, 6:VDDA, 7:VDD, 8:EXTMODE, 9:VSS, 10:VSSA`). It sits above the LCD on `F.Cu` at `0 deg` (`Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal`, opening at `+Y`, facing the LCD). The LCD is mounted with its cable pointing up, straight into `J303` without a fold.
+- `J401`/`J501` are 24-pin dual-contact `Tome:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal` connectors (`1.0 mm` tall, top + bottom contacts, `MP` grounded) on `F.Cu` at `±90 deg` along the outer vertical edges for `GDEH0576T81` e-paper panels (`SSD2677` controller) in portrait orientation. The footprint is numbered from the right (as Hirose draws it), which matches the panel tail once it wraps behind the board. Both panels stay on `+3V3` (deep sleep ~1 uA).
 - `J304` is the single encoder module port on the `ENC2`/`MOD2` bus, with `D305`/`D306` (`SRV05-4`) ESD protection. Each half of the device has one encoder module: `J206` serves the control half and `J304` the peripheral half.
 - Encoder slots (`J206`, `J304`) and the encoder module (`J601`) use mirror-symmetric power (`1 & 10 = GND`, `2 & 9 = +3V3`) so neither cable style can short power, and `J601` wires its signals in **`11 - k`** (`10..1`) order so standard off-the-shelf flat untwisted same-side 10-pin JST-SH cables work directly (see the encoder cable table below).
 - Encoder lines have 47k pull-ups and a `10k / 10 nF` RC filter on the module. `J602` (`SM03B-SRSS-TB`, fitted on the standard main module) takes the Raspberry Pi Debug Probe 3-pin UART cable: `1:MOD_IO2 [RX], 2:GND, 3:MOD_IO1 [TX]`, named from the MCU's side.
@@ -44,7 +44,7 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 
 ### J301: FH34SRJ-40S-0.5SH
 
-Footprint: `Tome:Hirose_FH34SRJ-40S-0.5SH`
+Footprint: `Tome:Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal`
 
 - 1 (Pin_1_1): `GND`
 - 2 (Pin_2_2): `SYS`
@@ -90,7 +90,7 @@ Footprint: `Tome:Hirose_FH34SRJ-40S-0.5SH`
 
 ### J303: FH34SRJ-10S-0.5SH
 
-Footprint: `Tome:Hirose_FH34SRJ-10S-0.5SH`
+Footprint: `Tome:Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal`
 
 - 1 (Pin_1_1): `H_DISP_SCK`
 - 2 (Pin_2_2): `H_DISP_MOSI`
@@ -122,7 +122,7 @@ Footprint: `Connector_JST:JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal`
 
 ### J401: FH34SRJ-24S-0.5SH
 
-Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
+Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal`
 
 - 1 (Pin_1_1): `(no connect)`
 - 2 (Pin_2_2): `/control_side/screen_right/GDR`
@@ -152,7 +152,7 @@ Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
 
 ### J501: FH34SRJ-24S-0.5SH
 
-Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
+Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal`
 
 - 1 (Pin_1_1): `(no connect)`
 - 2 (Pin_2_2): `/peripheral_side/screen_left/GDR`
@@ -418,7 +418,7 @@ Every connection in the whole design for each net this section touches. GND is o
 
 Positions and sizes in mm, top view, Y pointing down.
 
-### Hirose_FH34SRJ-10S-0.5SH
+### Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal
 
 - 1: at (-2.250, -1.25), size 0.30 x 0.80
 - 2: at (-1.750, -1.25), size 0.30 x 0.80
@@ -433,7 +433,7 @@ Positions and sizes in mm, top view, Y pointing down.
 - MP: at (-3.25, 1.25), size 0.40 x 0.80
 - MP: at (3.25, 1.25), size 0.40 x 0.80
 
-### Hirose_FH34SRJ-40S-0.5SH
+### Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal
 
 - 1: at (-9.750, -1.25), size 0.30 x 0.80
 - 2: at (-9.250, -1.25), size 0.30 x 0.80
@@ -478,7 +478,7 @@ Positions and sizes in mm, top view, Y pointing down.
 - MP: at (-10.75, 1.25), size 0.40 x 0.80
 - MP: at (10.75, 1.25), size 0.40 x 0.80
 
-### Hirose_FH34SRJ-24S-0.5SH
+### Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal
 
 Numbered like Hirose's drawing: contact 1 on the right, seen from above with the cable entering at the bottom.
 

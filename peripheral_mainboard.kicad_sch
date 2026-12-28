@@ -4187,8 +4187,7 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
-					(hide yes)
-					(name "5V_MIP"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4207,9 +4206,6 @@
 			(embedded_fonts no)
 		)
 		(symbol "Tome:SRV05-4"
-			(pin_names
-				(offset 1.016)
-			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4246,7 +4242,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "http://www.onsemi.com/pub/Collateral/SRV05-4-D.PDF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4258,6 +4254,28 @@
 				)
 			)
 			(property "Description" "4-Channel Low-Cap TVS ESD Protection Array, SOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "electrostatic discharge suppressor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4503,8 +4521,7 @@
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
-					(hide yes)
-					(name "SYS"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -12992,7 +13009,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Tome:Hirose_FH34SRJ-40S-0.5SH"
+		(property "Footprint" "Tome:Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal"
 			(at 60.96 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -19515,7 +19532,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Tome:Hirose_FH34SRJ-10S-0.5SH"
+		(property "Footprint" "Tome:Hirose_FH34SRJ-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal"
 			(at 91.44 180.34 0)
 			(hide yes)
 			(show_name no)
