@@ -9528,7 +9528,18 @@
 		)
 		(uuid "18ffc9ad-763e-4bca-a101-bd2680987ebd")
 	)
-	(text "RV-3028-C7 (0x52) firmware init:\n- keep trickle charger disabled (TCE=0)\n- set level switching mode (BSM=11)\n- store CLKOE=0 and FD=1Hz in EEPROM\n- settings go in the 43B user\n  EEPROM with a CRC"
+	(text "pin 5 is on +3V3 on purpose: on VBUS, the USB\npull-up would feed VBUS after unplugging."
+		(exclude_from_sim no)
+		(at 221.0 56.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b2ecf52a-4ecc-4245-884c-a63290b2707b")
+	)
+	(text "RV-3028-C7 (0x52) firmware init:\n- keep trickle charger disabled (TCE=0)\n- set level switching mode (BSM=11)\n- store CLKOE=0 and FD=1Hz in EEPROM\n- at boot, clear CLKOE in RAM\n- LCD on: set CLKOE=1, EERD=1 in RAM,\n  or the 1 Hz stops at midnight\n- settings go in the 43B user\n  EEPROM with a CRC"
 		(exclude_from_sim no)
 		(at 355.6 177.8 0)
 		(effects
@@ -10289,6 +10300,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b184a75d-5258-482d-a764-6e0fa25491db")
+	)
+	(junction
+		(at 242.57 22.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b3bc4134-3451-4bd4-8183-100a88264ff7")
 	)
 	(junction
 		(at 165.1 171.45)
@@ -11067,6 +11084,16 @@
 			(type default)
 		)
 		(uuid "16bd5f05-c9eb-4b74-b419-7f19dcc97d12")
+	)
+	(wire
+		(pts
+			(xy 220.98 22.86) (xy 242.57 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16c1d513-2b25-45cc-a1d0-a802ab780e67")
 	)
 	(wire
 		(pts
@@ -12387,6 +12414,16 @@
 			(type default)
 		)
 		(uuid "5d74e50d-f88f-4d9a-8507-9c6fbc22cc04")
+	)
+	(wire
+		(pts
+			(xy 242.57 22.86) (xy 242.57 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5da4a502-4214-46ef-a3ca-2b26a7116da0")
 	)
 	(wire
 		(pts
@@ -20890,8 +20927,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Tome:VBUS")
-		(at 242.57 25.4 0)
+		(lib_id "power:+3V3")
+		(at 242.57 22.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20901,7 +20938,7 @@
 		(dnp no)
 		(uuid "147903af-5bb3-4b2b-8c14-7205a90bda5e")
 		(property "Reference" "#PWR0901"
-			(at 242.57 25.4 0)
+			(at 242.57 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20911,8 +20948,8 @@
 				)
 			)
 		)
-		(property "Value" "VBUS"
-			(at 242.57 20.32 0)
+		(property "Value" "+3V3"
+			(at 242.57 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20922,7 +20959,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 242.57 25.4 0)
+			(at 242.57 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20933,7 +20970,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 242.57 25.4 0)
+			(at 242.57 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20943,8 +20980,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 242.57 25.4 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 242.57 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27840,6 +27877,87 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
+		(at 220.98 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6866a351-ba2b-40d1-b123-41648eb24fb1")
+		(property "Reference" "C253"
+			(at 223.266 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 223.266 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 220.98 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 220.98 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "78477221-8b75-43a4-954b-5a47e984e97d")
+		)
+		(pin "2"
+			(uuid "9c3c19af-03a8-4776-8167-a829903f899d")
+		)
+		(instances
+			(project "Tome"
+				(path "/2c6baa8c-bfd7-43e4-8688-255743ea3ca6/70ad74b6-7d6e-42de-a92a-6cae4a86bd4c"
+					(reference "C253")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
 		(at 134.62 193.04 0)
 		(unit 1)
 		(body_style 1)
@@ -31443,6 +31561,83 @@
 			(project "Tome"
 				(path "/2c6baa8c-bfd7-43e4-8688-255743ea3ca6/70ad74b6-7d6e-42de-a92a-6cae4a86bd4c"
 					(reference "L201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 27.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "962cf26b-da88-4540-8996-c552e5ae5a94")
+		(property "Reference" "#PWR0965"
+			(at 220.98 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 220.98 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6866e0b9-75c7-4f89-bdb4-9862547ac8ea")
+		)
+		(instances
+			(project "Tome"
+				(path "/2c6baa8c-bfd7-43e4-8688-255743ea3ca6/70ad74b6-7d6e-42de-a92a-6cae4a86bd4c"
+					(reference "#PWR0965")
 					(unit 1)
 				)
 			)

@@ -9,6 +9,7 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 - Charge at 1.8 A at most. J203 is rated 3 A, but only with AWG 22 leads, and the example battery has AWG 24. `/CE` is tied to GND, so charging also works without firmware. `STAT`, `/PG` and `/QON` are unused.
 - The temperature sensor is in the battery (10k NTC, B 3435, from J203 pin 3 to its minus lead). With R226 and R266 it gives TI's 0 to 60 C charging window. R269 (1k) sits in front of U204's TS pin, so a battery whose wires come in a different order passes only a few mA through it.
 - R227 and R228 average CC1 and CC2 into SENSE_CC (GPIO46), so firmware can see how much current the USB-C source offers: 0.12 to 0.31 V = 500 mA, 0.35 to 0.58 V = 1.5 A, 0.65 to 1.02 V = 3 A. This is for information only, because R265 sets the input limit. They shift the 5.1k pull-downs by 2.4%, inside the 10% USB-C allows.
+- D203, the USB surge protector, has its supply pin (5) on +3V3, not VBUS. On VBUS, the diodes inside it would let the MCU's own D+ pull-up hold VBUS near 2.4 V after a cable is unplugged, and DET_VBUS near 1.4 V, which is neither a clear low nor a clear high. VBUS needs no clamp of its own: U204 takes up to 26 V there. C253 (100 nF) sits at pin 5 and takes up the static discharges that now go into +3V3.
 - Battery voltage is read through U204's ADC, so the old gated divider (Q203, Q204, R229) is gone.
 - MAIN_EN is a diode-OR: SW203 in ON, or KEEP_PWR from the MCU, or USB present (R233 = 100k through D206 into R235 = 100k forms a 2:1 divider, giving ~2.0-2.7 V across valid VBUS). All three low must turn +3V3 fully off.
 - U209 (`TPS3840DL31`, open drain) is the low-battery cutoff. MAIN_EN reaches U205 through R267 (470k), and U209 pulls that pin low when SYS falls below 3.1 V, whatever the switch or the MCU is doing. It lets go above 3.3 V, which USB always provides (SYS is at least 3.52 V then). R268 and C252 filter SYS (10 ms) so that short load dips do not trip it.
@@ -16,7 +17,7 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 - U205 TPS63802 makes +3V3. EN rising threshold is 1.20 V max and its absolute maximum is 6 V. Target output 3.3 V (FB = 0.5 V).
 - No RP2350 pin may be driven while +3V3 is off. HOLD_SENSE is therefore gated by Q205. SENSE_CC needs no gate: CC is only live with USB attached, which also turns +3V3 on, and R227/R228 keep the current under 25 uA in the moment before that.
 - D204 is a silicon diode (1N4148W) on purpose: Schottky leakage into R230 could turn Q205 on when warm.
-- U206 RV-3028-C7 runs from +3V3 with VBAT as backup (trickle charger TCE = 0 by factory default; first-boot firmware must program BSM = 11 [Level Switching Mode] and CLKOE = 0 into RTC EEPROM, and reserve its 43 B user EEPROM [10k-cycle endurance at 25 C] for infrequent settings only). CLKOUT (1 Hz when enabled) drives the LCD EXTCOMIN through R242 (330R, Sharp allows 50 ns max EXTCOMIN rise time).
+- U206 RV-3028-C7 runs from +3V3 with VBAT as backup (trickle charger TCE = 0 by factory default; first-boot firmware must program BSM = 11 [Level Switching Mode] and CLKOE = 0 into RTC EEPROM, and reserve its 43 B user EEPROM [10k-cycle endurance at 25 C] for infrequent settings only). CLKOUT (1 Hz when enabled) drives the LCD EXTCOMIN through R242 (330R, Sharp allows 50 ns max EXTCOMIN rise time). Firmware switches it in the chip's RAM copy: clear CLKOE at boot, because the RAM copy survives a power cut on battery, then set CLKOE = 1 and EERD = 1 (register 0x0F, bit 3) when the LCD is switched on. Without EERD the chip reloads its EEPROM values just before midnight and the 1 Hz stops.
 - U207 TPS610997 makes 5V_MIP from +3V3 (stock KiCad `Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`) and disconnects its output when EN_MIP is low. Firmware rule: because Sharp LS032B7DD02 shares unbuffered SPI0 (`DISP_SCK`, `DISP_MOSI`) with the e-paper panels, `5V_MIP` (`EN_MIP` high) remains enabled whenever the MCU is awake (~12 uA static cost) and turns off only in soft sleep or power-off after SPI0, `MIP_CS`, `MIP_DISP`, and `CLKOUT` are driven low. R245/R246 are DNP for the adjustable variant.
 
 ## Known open items
@@ -37,7 +38,7 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 - 2 (GND_2): `GND`
 - 3 (I/O2_3): `USB_D+`
 - 4 (I/O2_OUT_4): `USB_D+`
-- 5 (VBUS_5): `VBUS`
+- 5 (VBUS_5): `+3V3`
 - 6 (I/O1_OUT_6): `USB_D-`
 
 ### J201: USB4105-GF-A
@@ -203,6 +204,7 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-5`
 | C250 | 4.7u | `Net-(U204-REGN)` | `GND` | C_0603_1608Metric | yes |
 | C251 | 100n | `Net-(U204-PMID)` | `GND` | C_0402_1005Metric | yes |
 | C252 | 1u | `Net-(U209-VDD)` | `GND` | C_0402_1005Metric | yes |
+| C253 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | D204 | 1N4148W | `MAIN_EN` | `SW_ON_RAW` | D_SOD-123 | yes |
 | D205 | MBR0530 | `MAIN_EN` | `KEEP_PWR` | D_SOD-123 | yes |
 | D206 | MBR0530 | `MAIN_EN` | `Net-(D206-A)` | D_SOD-123 | yes |
@@ -245,7 +247,7 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-5`
 
 Every connection in the whole design for each net this section touches. GND is omitted.
 
-- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
+- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C253.1, C302.1, C401.2, C407.2, C501.2, C507.2, D203.5, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
 - `/control_side/BUCK_FB`: R236.2, R237.1, U205.4
 - `/control_side/Q201_G`: Q201.1, Q206.3, R225.2
 - `5V_MIP`: C239.1, C240.1, C303.1, C331.1, C332.1, J204.20, J204.21, J301.20, J301.21, J303.6, J303.7, J303.8, R245.1, U207.2
@@ -285,7 +287,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `USB_D-`: D203.1, D203.6, J201.A7, J201.B7, R214.1
 - `VBAT`: C225.1, C226.1, C237.1, Q201.2, R225.1, U204.8, U206.6
 - `VBAT_RAW`: F201.2, Q201.3, R263.1
-- `VBUS`: C224.1, D203.5, J201.A4, J201.A9, J201.B4, J201.B9, R223.1, R233.1, U204.18
+- `VBUS`: C224.1, J201.A4, J201.A9, J201.B4, J201.B9, R223.1, R233.1, U204.18
 
 ## Custom footprint pads
 
