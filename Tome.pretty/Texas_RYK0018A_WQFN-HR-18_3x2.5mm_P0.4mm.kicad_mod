@@ -374,7 +374,7 @@
 		(uuid "b9c70740-1775-4416-8757-8eedd5d3bf0d")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RYK0018A_WQFN-HR-18_3x2.5mm_P0.4mm.step"
+	(model "${KIPRJMOD}/Tome.3dshapes/Texas_RYK0018A_WQFN-HR-18_3x2.5mm_P0.4mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

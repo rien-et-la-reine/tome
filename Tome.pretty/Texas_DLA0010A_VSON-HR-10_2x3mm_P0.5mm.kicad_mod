@@ -226,7 +226,7 @@
 		(uuid "8c9349d7-7831-488d-9da3-ba7d4020d526")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm.step"
+	(model "${KIPRJMOD}/Tome.3dshapes/Texas_DLA0010A_VSON-HR-10_2x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
 		)
