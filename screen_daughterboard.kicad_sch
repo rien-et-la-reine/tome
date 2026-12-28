@@ -2097,6 +2097,12 @@
 		(uuid "4927eaad-9e24-4c88-b413-b1650879b682")
 	)
 	(junction
+		(at 22.86 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "49c45173-4761-4937-801a-ebe22f47e260")
+	)
+	(junction
 		(at 22.86 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2151,6 +2157,12 @@
 		(uuid "a52daa63-5dcb-4eed-b990-a873f1ab829f")
 	)
 	(junction
+		(at 22.86 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab6a12a4-515e-4f53-9107-47d2eebba95b")
+	)
+	(junction
 		(at 111.76 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2191,14 +2203,6 @@
 		(uuid "2f47e480-df7b-4ade-8f2c-af8dcd009a0a")
 	)
 	(no_connect
-		(at 58.42 58.42)
-		(uuid "4a001ce2-5dce-4f40-a182-41223b0b5a70")
-	)
-	(no_connect
-		(at 58.42 60.96)
-		(uuid "4d492dd4-b998-410d-bd6f-6f6ed60a8c12")
-	)
-	(no_connect
 		(at 58.42 53.34)
 		(uuid "b61702dd-c01d-4fda-bec2-2c2e74206dbe")
 	)
@@ -2225,6 +2229,16 @@
 			(type default)
 		)
 		(uuid "0268a8f2-69f5-4838-b528-86ed13f110ec")
+	)
+	(wire
+		(pts
+			(xy 22.86 58.42) (xy 22.86 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0600a8d4-1069-41c5-be0b-318069d9c044")
 	)
 	(wire
 		(pts
@@ -2275,6 +2289,16 @@
 			(type default)
 		)
 		(uuid "0eb3f29c-f6bd-423c-8fd9-291b0b121d3e")
+	)
+	(wire
+		(pts
+			(xy 22.86 60.96) (xy 58.42 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f7605ad-4b35-4b7d-b2cb-695da2f71ba9")
 	)
 	(wire
 		(pts
@@ -2378,7 +2402,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 63.5) (xy 22.86 55.88)
+			(xy 22.86 63.5) (xy 22.86 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2395,6 +2419,16 @@
 			(type default)
 		)
 		(uuid "27ebb6f7-d43d-4573-98ba-0cb334267157")
+	)
+	(wire
+		(pts
+			(xy 22.86 58.42) (xy 58.42 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c2450ad-3de8-4f03-82bf-94fd792eb409")
 	)
 	(wire
 		(pts
@@ -2675,6 +2709,16 @@
 			(type default)
 		)
 		(uuid "c3b0bc57-2109-45ff-ac0a-37aab4e88486")
+	)
+	(wire
+		(pts
+			(xy 22.86 60.96) (xy 22.86 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c57f3a63-a7af-41c6-b6d7-67d7357afd58")
 	)
 	(wire
 		(pts
@@ -4238,7 +4282,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 40.64 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -4303,7 +4347,7 @@
 		(fields_autoplaced yes)
 		(uuid "6c80e2cc-1ca1-4f91-b99b-27fcc92e6ee4")
 		(property "Reference" "L401"
-			(at 116.84 33.02 90)
+			(at 121.92 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4312,8 +4356,8 @@
 				)
 			)
 		)
-		(property "Value" "47uH"
-			(at 116.84 35.56 90)
+		(property "Value" "47uH 500mA"
+			(at 121.92 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4482,7 +4526,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2"
+		(property "Value" "2.2 1%"
 			(at 139.7 57.1499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5254,7 +5298,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 33.02 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5748,7 +5792,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 29.21 81.28 0)
 			(hide yes)
 			(show_name no)

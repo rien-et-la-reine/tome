@@ -40,7 +40,7 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 
 - 1 (I/O1_1): `SD_CMD`
 - 2 (VN_2): `GND`
-- 3 (I/O2_3): `SD_CLK`
+- 3 (I/O2_3): `CARD_CLK`
 - 4 (I/O3_4): `GND`
 - 5 (VP_5): `SD_3V3`
 - 6 (I/O4_6): `GND`
@@ -75,7 +75,7 @@ Footprint: `Connector_Card:SD_Hirose_DM1AA_SF_PEJ82`
 - 2 (CMD_2): `SD_CMD`
 - 3 (VSS1_3): `GND`
 - 4 (VDD_4): `SD_3V3`
-- 5 (CLK_5): `Net-(J202-CLK)`
+- 5 (CLK_5): `CARD_CLK`
 - 6 (VSS2_6): `GND`
 - 7 (DAT0_7): `SD_D0`
 - 8 (DAT1_8): `SD_D1`
@@ -279,8 +279,8 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 
 | Ref | Value | Pin 1 | Pin 2 | Footprint | Fitted |
 |---|---|---|---|---|---|
-| C1 | 1uF | `+3V3` | `GND` | C_0402_1005Metric | yes |
-| C2 | 100nF | `+3V3` | `GND` | C_0402_1005Metric | yes |
+| C1 | 1uF 25V | `+3V3` | `GND` | C_0603_1608Metric | yes |
+| C2 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | C204 | 4.7u | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | C205 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | C208 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
@@ -297,7 +297,7 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 | C219 | 4.7u | `+1V1` | `GND` | C_0402_1005Metric | yes |
 | C220 | 100n | `+1V1` | `GND` | C_0402_1005Metric | yes |
 | C221 | 100n | `+1V1` | `GND` | C_0402_1005Metric | yes |
-| C241 | 1u | `+3V3` | `GND` | C_0402_1005Metric | yes |
+| C241 | 1uF 25V | `+3V3` | `GND` | C_0603_1608Metric | yes |
 | C242 | 10u | `SD_3V3` | `GND` | C_0805_2012Metric | yes |
 | C243 | 100n | `SD_3V3` | `GND` | C_0402_1005Metric | yes |
 | C244 | 100n | `SD_CD` | `GND` | C_0402_1005Metric | yes |
@@ -312,10 +312,10 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 | R213 | 1k | `Net-(U1-XOUT)` | `Net-(C212-Pad1)` | R_0402_1005Metric | yes |
 | R214 | 27.4 | `USB_D-` | `Net-(U1-USB_DM)` | R_0402_1005Metric | yes |
 | R215 | 27.4 | `USB_D+` | `Net-(U1-USB_DP)` | R_0402_1005Metric | yes |
-| R216 | 33 | `Net-(U1-VREG_AVDD)` | `+3V3` | R_0402_1005Metric | yes |
+| R216 | 33R | `Net-(U1-VREG_AVDD)` | `+3V3` | R_0402_1005Metric | yes |
 | R220 | 10k | `+3V3` | `PSRAM_CS` | R_0402_1005Metric | yes |
-| R247 | 100k | `EN_SD_PWR` | `GND` | R_0402_1005Metric | yes |
-| R248 | 22R | `SD_CLK` | `Net-(J202-CLK)` | R_0402_1005Metric | yes |
+| R247 | 100k 1% | `EN_SD_PWR` | `GND` | R_0402_1005Metric | yes |
+| R248 | 33R | `SD_CLK` | `CARD_CLK` | R_0402_1005Metric | yes |
 | R249 | 0R (DNP) | `Net-(J202-COMMON_SW)` | `GND` | R_0402_1005Metric | no |
 | R250 | 47k | `SD_3V3` | `SD_D0` | R_0402_1005Metric | yes |
 | R251 | 47k | `SD_3V3` | `SD_D1` | R_0402_1005Metric | yes |
@@ -363,6 +363,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `EN_AMP`: J204.9, J301.32, R305.1, U1.39, U303.13
 - `EN_AUDIO`: R260.1, U1.79
 - `EN_MIP`: R243.1, U1.26, U207.4
+- `CARD_CLK`: D208.3, J202.5, R248.2
 - `EN_SD_PWR`: R247.1, U1.12, U208.3
 - `HOLD_SENSE`: C230.1, Q205.3, R231.2, U1.80
 - `HP_MIC`: C329.1, D303.1, J204.37, J301.4, J302.S, R311.2, U1.58
@@ -390,7 +391,6 @@ Every connection in the whole design for each net this section touches. GND is o
 - `MOD2_IO1`: D306.1, J204.18, J301.23, J304.7, U1.55
 - `MOD2_IO2`: D306.3, J204.19, J301.22, J304.8, U1.56
 - `Net-(C212-Pad1)`: C212.1, R213.2, Y201.3
-- `Net-(J202-CLK)`: J202.5, R248.2
 - `Net-(J202-COMMON_SW)`: J202.SW, R249.1
 - `Net-(J205-Pin_1)`: J205.1, U1.33
 - `Net-(J205-Pin_3)`: J205.3, U1.34
@@ -411,7 +411,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `PSRAM_CS`: R220.2, U1.77, U2.1
 - `SD_3V3`: C242.1, C243.1, D207.5, D208.5, J202.4, R250.1, R251.1, R252.1, R253.1, R254.1, U208.5, U208.6
 - `SD_CD`: C244.1, D209.1, J202.CP, R255.2, U1.11
-- `SD_CLK`: D208.3, R248.1, U1.13
+- `SD_CLK`: R248.1, U1.13
 - `SD_CMD`: D208.1, J202.2, R254.2, U1.14
 - `SD_D0`: D207.1, J202.7, R250.2, U1.6
 - `SD_D1`: D207.3, J202.8, R251.2, U1.7
@@ -419,8 +419,8 @@ Every connection in the whole design for each net this section touches. GND is o
 - `SD_D3`: D207.6, J202.1, R253.2, U1.9
 - `SENSE_CC`: C229.1, R227.2, R228.2, U1.57
 - `SYS`: C227.1, C228.1, C231.1, C232.1, C301.1, C304.1, C305.1, J204.2, J204.39, J301.2, J301.39, L204.2, R268.1, SW203.2, U204.9, U205.10, U301.1
-- `USB_D+`: D203.3, D203.4, J201.A6, J201.B6, R215.1
-- `USB_D-`: D203.1, D203.6, J201.A7, J201.B7, R214.1
+- `USB_D+`: D203.4, R215.1
+- `USB_D-`: D203.6, R214.1
 
 ## Custom footprint pads
 

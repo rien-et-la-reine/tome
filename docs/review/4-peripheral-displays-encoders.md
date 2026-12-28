@@ -14,6 +14,7 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 ## Known open items
 
 - `R402`/`R502` = `2.2R` is confirmed by the panel datasheet's reference circuit.
+- `J401`/`J501` pins 6 and 7 (external temperature sensor, unused) are grounded, as the panel and SSD2677 datasheets ask.
 
 ## Parts
 
@@ -128,8 +129,8 @@ Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
 - 3 (Pin_3_3): `/control_side/screen_right/RESE`
 - 4 (Pin_4_4): `(no connect)`
 - 5 (Pin_5_5): `Net-(J401-Pin_5)`
-- 6 (Pin_6_6): `(no connect)`
-- 7 (Pin_7_7): `(no connect)`
+- 6 (Pin_6_6): `GND`
+- 7 (Pin_7_7): `GND`
 - 8 (Pin_8_8): `GND`
 - 9 (Pin_9_9): `DISP_BUSY_R`
 - 10 (Pin_10_10): `DISP_RST_R`
@@ -158,8 +159,8 @@ Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
 - 3 (Pin_3_3): `/peripheral_side/screen_left/RESE`
 - 4 (Pin_4_4): `(no connect)`
 - 5 (Pin_5_5): `Net-(J501-Pin_5)`
-- 6 (Pin_6_6): `(no connect)`
-- 7 (Pin_7_7): `(no connect)`
+- 6 (Pin_6_6): `GND`
+- 7 (Pin_7_7): `GND`
 - 8 (Pin_8_8): `GND`
 - 9 (Pin_9_9): `DISP_BUSY_L`
 - 10 (Pin_10_10): `DISP_RST_L`
@@ -237,25 +238,25 @@ Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` (the 
 | C301 | 10u | `SYS` | `GND` | C_0805_2012Metric | yes |
 | C302 | 10u | `+3V3` | `GND` | C_0805_2012Metric | yes |
 | C303 | 10u | `5V_MIP` | `GND` | C_0805_2012Metric | yes |
-| C331 | 1u | `5V_MIP` | `GND` | C_0402_1005Metric | yes |
+| C331 | 1uF 25V | `5V_MIP` | `GND` | C_0603_1608Metric | yes |
 | C332 | 100n | `5V_MIP` | `GND` | C_0402_1005Metric | yes |
 | C333 | 100n | `MOD2_ID` | `GND` | C_0402_1005Metric | yes |
-| C401 | 1uF 25V | `GND` | `+3V3` | C_0805_2012Metric | yes |
-| C402 | 1uF 25V | `GND` | `Net-(J401-Pin_18)` | C_0805_2012Metric | yes |
+| C401 | 1uF 25V | `GND` | `+3V3` | C_0603_1608Metric | yes |
+| C402 | 1uF 25V | `GND` | `Net-(J401-Pin_18)` | C_0603_1608Metric | yes |
 | C403 | 4.7uF 25V | `GND` | `Net-(J401-Pin_22)` | C_0805_2012Metric | yes |
 | C404 | 4.7uF 25V | `GND` | `Net-(J401-Pin_5)` | C_0805_2012Metric | yes |
 | C405 | 4.7uF 25V | `GND` | `Net-(J401-Pin_20)` | C_0805_2012Metric | yes |
-| C406 | 1uF 25V | `GND` | `Net-(J401-Pin_24)` | C_0805_2012Metric | yes |
+| C406 | 1uF 25V | `GND` | `Net-(J401-Pin_24)` | C_0603_1608Metric | yes |
 | C407 | 4.7uF 25V | `GND` | `+3V3` | C_0805_2012Metric | yes |
 | C408 | 4.7uF 25V | `GND` | `/control_side/screen_right/PREVGH` | C_0805_2012Metric | yes |
 | C409 | 4.7uF 25V | `Net-(D402-A)` | `Net-(D401-A)` | C_0805_2012Metric | yes |
 | C410 | 4.7uF 25V | `GND` | `/control_side/screen_right/PREVGL` | C_0805_2012Metric | yes |
-| C501 | 1uF 25V | `GND` | `+3V3` | C_0805_2012Metric | yes |
-| C502 | 1uF 25V | `GND` | `Net-(J501-Pin_18)` | C_0805_2012Metric | yes |
+| C501 | 1uF 25V | `GND` | `+3V3` | C_0603_1608Metric | yes |
+| C502 | 1uF 25V | `GND` | `Net-(J501-Pin_18)` | C_0603_1608Metric | yes |
 | C503 | 4.7uF 25V | `GND` | `Net-(J501-Pin_22)` | C_0805_2012Metric | yes |
 | C504 | 4.7uF 25V | `GND` | `Net-(J501-Pin_5)` | C_0805_2012Metric | yes |
 | C505 | 4.7uF 25V | `GND` | `Net-(J501-Pin_20)` | C_0805_2012Metric | yes |
-| C506 | 1uF 25V | `GND` | `Net-(J501-Pin_24)` | C_0805_2012Metric | yes |
+| C506 | 1uF 25V | `GND` | `Net-(J501-Pin_24)` | C_0603_1608Metric | yes |
 | C507 | 4.7uF 25V | `GND` | `+3V3` | C_0805_2012Metric | yes |
 | C508 | 4.7uF 25V | `GND` | `/peripheral_side/screen_left/PREVGH` | C_0805_2012Metric | yes |
 | C509 | 4.7uF 25V | `Net-(D502-A)` | `Net-(D501-A)` | C_0805_2012Metric | yes |
@@ -269,15 +270,15 @@ Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` (the 
 | D501 | MBR0530 | `/peripheral_side/screen_left/PREVGH` | `Net-(D501-A)` | D_SOD-123 | yes |
 | D502 | MBR0530 | `GND` | `Net-(D502-A)` | D_SOD-123 | yes |
 | D503 | MBR0530 | `Net-(D502-A)` | `/peripheral_side/screen_left/PREVGL` | D_SOD-123 | yes |
-| L401 | 47uH | `+3V3` | `Net-(D401-A)` | L_APV_ANR3015 | yes |
-| L501 | 47uH | `+3V3` | `Net-(D501-A)` | L_APV_ANR3015 | yes |
-| R313 | 100k | `MIP_CS` | `GND` | R_0402_1005Metric | yes |
-| R314 | 100k | `MIP_DISP` | `GND` | R_0402_1005Metric | yes |
+| L401 | 47uH 500mA | `+3V3` | `Net-(D401-A)` | L_APV_ANR3015 | yes |
+| L501 | 47uH 500mA | `+3V3` | `Net-(D501-A)` | L_APV_ANR3015 | yes |
+| R313 | 100k 1% | `MIP_CS` | `GND` | R_0402_1005Metric | yes |
+| R314 | 100k 1% | `MIP_DISP` | `GND` | R_0402_1005Metric | yes |
 | R315 | 100k 1% | `+3V3` | `MOD2_ID` | R_0402_1005Metric | yes |
 | R401 | 1M | `GND` | `/control_side/screen_right/GDR` | R_0402_1005Metric | yes |
-| R402 | 2.2 | `/control_side/screen_right/RESE` | `GND` | R_0603_1608Metric | yes |
+| R402 | 2.2 1% | `/control_side/screen_right/RESE` | `GND` | R_0603_1608Metric | yes |
 | R501 | 1M | `GND` | `/peripheral_side/screen_left/GDR` | R_0402_1005Metric | yes |
-| R502 | 2.2 | `/peripheral_side/screen_left/RESE` | `GND` | R_0603_1608Metric | yes |
+| R502 | 2.2 1% | `/peripheral_side/screen_left/RESE` | `GND` | R_0603_1608Metric | yes |
 | R601 | 47k | `+3V3` | `/encoder_module/ENC_A_RAW` | R_0402_1005Metric | yes |
 | R602 | 47k | `+3V3` | `/encoder_module/ENC_B_RAW` | R_0402_1005Metric | yes |
 | R603 | 47k | `+3V3` | `/encoder_module/ENC_SW_RAW` | R_0402_1005Metric | yes |

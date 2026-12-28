@@ -92,9 +92,9 @@ Footprint: `Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm`
 | Ref | Value | Pin 1 | Pin 2 | Footprint | Fitted |
 |---|---|---|---|---|---|
 | C304 | 10u | `SYS` | `GND` | C_0805_2012Metric | yes |
-| C305 | 1u | `SYS` | `GND` | C_0402_1005Metric | yes |
+| C305 | 1uF 25V | `SYS` | `GND` | C_0603_1608Metric | yes |
 | C306 | 10u | `+3.3VA` | `GND` | C_0805_2012Metric | yes |
-| C307 | 1u | `+3.3VA` | `GND` | C_0402_1005Metric | yes |
+| C307 | 1uF 25V | `+3.3VA` | `GND` | C_0603_1608Metric | yes |
 | C308 | 10u | `+3.3VA` | `GND` | C_0805_2012Metric | yes |
 | C309 | 100n | `+3.3VA` | `GND` | C_0402_1005Metric | yes |
 | C310 | 10u | `+3.3VA` | `GND` | C_0805_2012Metric | yes |
@@ -107,22 +107,22 @@ Footprint: `Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm`
 | C317 | 2.2u | `Net-(U302-VNEG)` | `GND` | C_0402_1005Metric | yes |
 | C318 | 2.2nF | `Net-(C318-Pad1)` | `GND` | C_0402_1005Metric | yes |
 | C319 | 2.2nF | `Net-(C319-Pad1)` | `GND` | C_0402_1005Metric | yes |
-| C320 | 1uF | `Net-(C318-Pad1)` | `Net-(U303-INL+)` | C_0603_1608Metric | yes |
-| C321 | 1uF | `Net-(C319-Pad1)` | `Net-(U303-INR+)` | C_0603_1608Metric | yes |
-| C322 | 1uF | `Net-(U303-INL-)` | `GND` | C_0603_1608Metric | yes |
-| C323 | 1uF | `Net-(U303-INR-)` | `GND` | C_0603_1608Metric | yes |
+| C320 | 1uF 25V | `Net-(C318-Pad1)` | `Net-(U303-INL+)` | C_0603_1608Metric | yes |
+| C321 | 1uF 25V | `Net-(C319-Pad1)` | `Net-(U303-INR+)` | C_0603_1608Metric | yes |
+| C322 | 1uF 25V | `Net-(U303-INL-)` | `GND` | C_0603_1608Metric | yes |
+| C323 | 1uF 25V | `Net-(U303-INR-)` | `GND` | C_0603_1608Metric | yes |
 | C324 | 10u | `+3.3VA` | `GND` | C_0805_2012Metric | yes |
 | C325 | 100n | `+3.3VA` | `GND` | C_0402_1005Metric | yes |
-| C326 | 1uF | `Net-(U303-CAP+)` | `Net-(U303-CAP-)` | C_0603_1608Metric | yes |
-| C327 | 1uF | `Net-(U303-HPVDD)` | `GND` | C_0603_1608Metric | yes |
-| C328 | 1uF | `Net-(U303-HPVSS)` | `GND` | C_0603_1608Metric | yes |
+| C326 | 1uF 25V | `Net-(U303-CAP+)` | `Net-(U303-CAP-)` | C_0603_1608Metric | yes |
+| C327 | 1uF 25V | `Net-(U303-HPVDD)` | `GND` | C_0603_1608Metric | yes |
+| C328 | 1uF 25V | `Net-(U303-HPVSS)` | `GND` | C_0603_1608Metric | yes |
 | C329 | 100n | `HP_MIC` | `GND` | C_0402_1005Metric | yes |
-| C330 | 1u | `DET_HP` | `GND` | C_0402_1005Metric | yes |
+| C330 | 1uF 25V | `DET_HP` | `GND` | C_0603_1608Metric | yes |
 | D301 | PESD5V0S1BL | `HP_L` | `GND` | D_SOD-882 | yes |
 | D302 | PESD5V0S1BL | `HP_R` | `GND` | D_SOD-882 | yes |
 | D303 | PESD5V0S1BL | `HP_MIC` | `GND` | D_SOD-882 | yes |
 | D304 | PESD5V0S1BL | `HP_TSW` | `GND` | D_SOD-882 | yes |
-| R301 | 100k | `H_EN_AUDIO` | `GND` | R_0402_1005Metric | yes |
+| R301 | 100k 1% | `H_EN_AUDIO` | `GND` | R_0402_1005Metric | yes |
 | R302 | 10k | `H_DAC_XSMT` | `GND` | R_0402_1005Metric | yes |
 | R303 | 470R | `Net-(U302-OUTL)` | `Net-(C318-Pad1)` | R_0603_1608Metric | yes |
 | R304 | 470R | `Net-(U302-OUTR)` | `Net-(C319-Pad1)` | R_0603_1608Metric | yes |

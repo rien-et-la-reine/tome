@@ -34,9 +34,9 @@ Each pin is listed as `pin (function): net`.
 
 Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 
-- 1 (I/O1_1): `USB_D-`
+- 1 (I/O1_1): `USB_IN_D-`
 - 2 (GND_2): `GND`
-- 3 (I/O2_3): `USB_D+`
+- 3 (I/O2_3): `USB_IN_D+`
 - 4 (I/O2_OUT_4): `USB_D+`
 - 5 (VBUS_5): `+3V3`
 - 6 (I/O1_OUT_6): `USB_D-`
@@ -48,16 +48,16 @@ Footprint: `Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizonta
 - A1 (GND_A1): `GND`
 - A4 (VBUS_A4): `VBUS`
 - A5 (CC1_A5): `CC1`
-- A6 (D+_A6): `USB_D+`
-- A7 (D-_A7): `USB_D-`
+- A6 (D+_A6): `USB_IN_D+`
+- A7 (D-_A7): `USB_IN_D-`
 - A8 (SBU1_A8): `(no connect)`
 - A9 (VBUS_A9): `VBUS`
 - A12 (GND_A12): `GND`
 - B1 (GND_B1): `GND`
 - B4 (VBUS_B4): `VBUS`
 - B5 (CC2_B5): `CC2`
-- B6 (D+_B6): `USB_D+`
-- B7 (D-_B7): `USB_D-`
+- B6 (D+_B6): `USB_IN_D+`
+- B7 (D-_B7): `USB_IN_D-`
 - B8 (SBU2_B8): `(no connect)`
 - B9 (VBUS_B9): `VBUS`
 - B12 (GND_B12): `GND`
@@ -100,9 +100,9 @@ Footprint: `Package_TO_SOT_SMD:SOT-23`
 
 Footprint: `Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN`
 
-- 1 (ON_1): `SW_ON_RAW`
-- 2 (COM_2): `SYS`
-- 3 (HOLD_3): `(no connect)`
+- 1 (A_1): `SW_ON_RAW`
+- 2 (B_2): `SYS`
+- 3 (C_3): `(no connect)`
 
 ### U204: BQ25628ERYKR
 
@@ -183,9 +183,9 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-5`
 |---|---|---|---|---|---|
 | C222 | 100n | `DET_VBUS` | `GND` | C_0402_1005Metric | yes |
 | C223 | 10u | `Net-(U204-PMID)` | `GND` | C_0805_2012Metric | yes |
-| C224 | 1u | `VBUS` | `GND` | C_0402_1005Metric | yes |
+| C224 | 1uF 25V | `VBUS` | `GND` | C_0603_1608Metric | yes |
 | C225 | 10u | `VBAT` | `GND` | C_0805_2012Metric | yes |
-| C226 | 1u | `VBAT` | `GND` | C_0402_1005Metric | yes |
+| C226 | 1uF 25V | `VBAT` | `GND` | C_0603_1608Metric | yes |
 | C227 | 10u | `SYS` | `GND` | C_0805_2012Metric | yes |
 | C228 | 10u | `SYS` | `GND` | C_0805_2012Metric | yes |
 | C229 | 100n | `SENSE_CC` | `GND` | C_0402_1005Metric | yes |
@@ -201,9 +201,9 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-5`
 | C239 | 10u | `5V_MIP` | `GND` | C_0805_2012Metric | yes |
 | C240 | 10u | `5V_MIP` | `GND` | C_0805_2012Metric | yes |
 | C249 | 47n | `Net-(U204-SW)` | `Net-(U204-BTST)` | C_0402_1005Metric | yes |
-| C250 | 4.7u | `Net-(U204-REGN)` | `GND` | C_0603_1608Metric | yes |
+| C250 | 4.7uF 25V | `Net-(U204-REGN)` | `GND` | C_0805_2012Metric | yes |
 | C251 | 100n | `Net-(U204-PMID)` | `GND` | C_0402_1005Metric | yes |
-| C252 | 1u | `Net-(U209-VDD)` | `GND` | C_0402_1005Metric | yes |
+| C252 | 1uF 25V | `Net-(U209-VDD)` | `GND` | C_0603_1608Metric | yes |
 | C253 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | D204 | 1N4148W | `MAIN_EN` | `SW_ON_RAW` | D_SOD-123 | yes |
 | D205 | MBR0530 | `MAIN_EN` | `KEEP_PWR` | D_SOD-123 | yes |
@@ -220,23 +220,23 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-5`
 | R226 | 5.23k 1% | `TS_BIAS` | `BAT_TS` | R_0402_1005Metric | yes |
 | R227 | 100k 1% | `CC1` | `SENSE_CC` | R_0402_1005Metric | yes |
 | R228 | 100k 1% | `CC2` | `SENSE_CC` | R_0402_1005Metric | yes |
-| R230 | 100k | `SW_ON_RAW` | `GND` | R_0402_1005Metric | yes |
-| R231 | 100k | `+3V3` | `HOLD_SENSE` | R_0402_1005Metric | yes |
-| R232 | 100k | `KEEP_PWR` | `GND` | R_0402_1005Metric | yes |
-| R233 | 100k | `VBUS` | `Net-(D206-A)` | R_0402_1005Metric | yes |
-| R235 | 100k | `MAIN_EN` | `GND` | R_0402_1005Metric | yes |
+| R230 | 100k 1% | `SW_ON_RAW` | `GND` | R_0402_1005Metric | yes |
+| R231 | 100k 1% | `+3V3` | `HOLD_SENSE` | R_0402_1005Metric | yes |
+| R232 | 100k 1% | `KEEP_PWR` | `GND` | R_0402_1005Metric | yes |
+| R233 | 100k 1% | `VBUS` | `Net-(D206-A)` | R_0402_1005Metric | yes |
+| R235 | 100k 1% | `MAIN_EN` | `GND` | R_0402_1005Metric | yes |
 | R236 | 511k 1% | `+3V3` | `/control_side/BUCK_FB` | R_0402_1005Metric | yes |
 | R237 | 91k 1% | `/control_side/BUCK_FB` | `GND` | R_0402_1005Metric | yes |
 | R238 | 1k (DNP) | `+3V3` | `GND` | R_0402_1005Metric | no |
-| R239 | 4.7k | `+3V3` | `I2C1_SDA` | R_0402_1005Metric | yes |
-| R240 | 4.7k | `+3V3` | `I2C1_SCL` | R_0402_1005Metric | yes |
+| R239 | 5.1k | `+3V3` | `I2C1_SDA` | R_0402_1005Metric | yes |
+| R240 | 5.1k | `+3V3` | `I2C1_SCL` | R_0402_1005Metric | yes |
 | R241 | 10k | `+3V3` | `INT_N` | R_0402_1005Metric | yes |
 | R242 | 330R | `Net-(U206-CLKOUT)` | `H_MIP_EXTCOMIN` | R_0402_1005Metric | yes |
-| R243 | 100k | `EN_MIP` | `GND` | R_0402_1005Metric | yes |
+| R243 | 100k 1% | `EN_MIP` | `GND` | R_0402_1005Metric | yes |
 | R244 | 0R | `Net-(U207-FB)` | `GND` | R_0402_1005Metric | yes |
 | R245 | 1M (DNP) | `5V_MIP` | `Net-(U207-FB)` | R_0402_1005Metric | no |
 | R246 | 249k (DNP) | `Net-(U207-FB)` | `GND` | R_0402_1005Metric | no |
-| R263 | 100k | `VBAT_RAW` | `Net-(Q206-G)` | R_0402_1005Metric | yes |
+| R263 | 100k 1% | `VBAT_RAW` | `Net-(Q206-G)` | R_0402_1005Metric | yes |
 | R265 | 1.87k 1% | `GND` | `Net-(U204-ILIM)` | R_0402_1005Metric | yes |
 | R266 | 30.1k 1% | `BAT_TS` | `GND` | R_0402_1005Metric | yes |
 | R267 | 470k | `MAIN_EN` | `Net-(U205-EN)` | R_0402_1005Metric | yes |
@@ -283,8 +283,10 @@ Every connection in the whole design for each net this section touches. GND is o
 - `SW_ON_RAW`: D204.2, Q205.1, R230.1, SW203.1
 - `SYS`: C227.1, C228.1, C231.1, C232.1, C301.1, C304.1, C305.1, J204.2, J204.39, J301.2, J301.39, L204.2, R268.1, SW203.2, U204.9, U205.10, U301.1
 - `TS_BIAS`: R226.1, U204.5
-- `USB_D+`: D203.3, D203.4, J201.A6, J201.B6, R215.1
-- `USB_D-`: D203.1, D203.6, J201.A7, J201.B7, R214.1
+- `USB_D+`: D203.4, R215.1
+- `USB_D-`: D203.6, R214.1
+- `USB_IN_D+`: D203.3, J201.A6, J201.B6
+- `USB_IN_D-`: D203.1, J201.A7, J201.B7
 - `VBAT`: C225.1, C226.1, C237.1, Q201.2, R225.1, U204.8, U206.6
 - `VBAT_RAW`: F201.2, Q201.3, R263.1
 - `VBUS`: C224.1, J201.A4, J201.A9, J201.B4, J201.B9, R223.1, R233.1, U204.18
