@@ -6276,6 +6276,212 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Power_Management:TPS22917DBV"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -6.35 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS22917DBV"
+				(at 2.54 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 0 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps22917.pdf"
+				(at 1.27 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "1V to 5.5V, 2A, 80mΩ Ultra-Low Leakage Load Switch, SOT23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "high-side power distribution switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS22917DBV_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS22917DBV_1_1"
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "ON"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "CT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "QOD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Power_Protection:USBLC6-2SC6"
 			(pin_names
 				(hide yes)
@@ -8254,7 +8460,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_Card:SD_Hirose_DM1AA_SF_PEJ82"
+			(property "Footprint" "Tome:SD_Hirose_DM1AA_SF_PEJ82"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8844,193 +9050,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Tome:TPS22918DBVR"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TPS22918DBVR"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "5.5V 2A Load Switch w/ Slew Rate Control & QOD, SOT-23-6"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TPS22918DBVR_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TPS22918DBVR_1_1"
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "ON"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "CT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "QOD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "VOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -11595,12 +11614,6 @@
 		(uuid "70e795a9-771a-4040-8980-09926036c5ac")
 	)
 	(junction
-		(at 201.93 261.62)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "71093a4e-bb3f-4163-91dc-975fa9a9e607")
-	)
-	(junction
 		(at 34.29 29.21)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12065,7 +12078,7 @@
 		(uuid "282c687b-29a4-5fb3-bc4d-dc656e8522f0")
 	)
 	(no_connect
-		(at 180.34 264.16)
+		(at 180.34 261.62)
 		(uuid "4932d7df-aafa-4ae5-a7b5-038ef5a375c2")
 	)
 	(no_connect
@@ -12298,7 +12311,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 251.46) (xy 201.93 261.62)
+			(xy 201.93 251.46) (xy 201.93 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12838,7 +12851,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 261.62) (xy 201.93 261.62)
+			(xy 200.66 259.08) (xy 201.93 259.08)
 		)
 		(stroke
 			(width 0)
@@ -16338,7 +16351,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 261.62) (xy 201.93 264.16)
+			(xy 201.93 259.08) (xy 201.93 264.16)
 		)
 		(stroke
 			(width 0)
@@ -16518,7 +16531,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 261.62) (xy 177.8 267.97)
+			(xy 177.8 264.16) (xy 177.8 267.97)
 		)
 		(stroke
 			(width 0)
@@ -16638,7 +16651,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 261.62) (xy 180.34 261.62)
+			(xy 177.8 264.16) (xy 180.34 264.16)
 		)
 		(stroke
 			(width 0)
@@ -21288,6 +21301,12 @@
 		(color 0 0 0 0)
 		(uuid "ccf8718a-ea03-445d-a18e-d91833f1c75c")
 	)
+	(junction
+		(at 201.93 259.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "762b7f27-01e5-48eb-9444-0bda948934db")
+	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 78.74 254 270)
@@ -22674,7 +22693,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Tome:TPS22918DBVR")
+		(lib_id "Power_Management:TPS22917DBV")
 		(at 190.5 261.62 0)
 		(unit 1)
 		(body_style 1)
@@ -22694,7 +22713,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS22918DBVR"
+		(property "Value" "TPS22917DBVR"
 			(at 190.5 255.016 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22715,7 +22734,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps22917.pdf"
 			(at 190.5 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -22726,7 +22745,7 @@
 				)
 			)
 		)
-		(property "Description" "5.5V 2A Load Switch w/ Slew Rate Control & QOD, SOT-23-6"
+		(property "Description" "1V to 5.5V, 2A, 80mΩ Ultra-Low Leakage Load Switch, SOT23-6"
 			(at 190.5 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -39389,7 +39408,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Card:SD_Hirose_DM1AA_SF_PEJ82"
+		(property "Footprint" "Tome:SD_Hirose_DM1AA_SF_PEJ82"
 			(at 237.49 231.14 0)
 			(hide yes)
 			(show_name no)

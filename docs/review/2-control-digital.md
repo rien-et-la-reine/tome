@@ -9,7 +9,7 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 - SPI0 (GPIO16-23) serves both e-paper panels and the memory LCD. SPI1/PIO (GPIO8-15) is 4-bit SD.
 - Analog inputs are GPIO40-47: MOD1_ID, MOD2_ID, SENSE_CC (current offered by the USB-C source) and HP_MIC.
 - MOD1_IO1/IO2 (GPIO42/43) double as UART1 TX/RX (RP2350 function F11).
-- SD power is switched by U208. SD pull-ups go to SD_3V3. Card detect is pulled up to the always-on +3V3.
+- SD power is switched by U208 (TPS22917, active high; the `L` version is inverted and must not be fitted). SD pull-ups go to SD_3V3. Card detect is pulled up to the always-on +3V3.
 - SD card-detect and write-protect are in series: both switches close for an inserted, writable card. A locked card reads as "no card" by design so the device never runs without bookmark/checkpoint persistence. R249 (DNP) bypasses write-protect if ever needed.
 - J204 is the 40-pin hinge connector (`F.Cu`, left edge facing `-X`). Power is mirror-symmetric (pin k and pin 41-k), and J301 on the peripheral board is wired 41-k so an untwisted flat FPC across two `F.Cu` boards mates every signal straight across.
 - Series damping resistors R257-R262 and R264 (33R on clocks/MOSI/DIN, 100R on DAC_XSMT/EN_AUDIO) sit at the driving end of hinge outputs for signal integrity.
@@ -69,7 +69,7 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 
 ### J202: DM1AA-SF-PEJ(82)
 
-Footprint: `Connector_Card:SD_Hirose_DM1AA_SF_PEJ82`
+Footprint: `Tome:SD_Hirose_DM1AA_SF_PEJ82`
 
 - 1 (CD/DAT3_1): `SD_D3`
 - 2 (CMD_2): `SD_CMD`
@@ -255,7 +255,7 @@ Footprint: `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm`
 - 7 (SIO3_7): `Net-(U1-QSPI_SD3)`
 - 8 (VDD_8): `+3V3`
 
-### U208: TPS22918DBVR
+### U208: TPS22917DBVR
 
 Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 
