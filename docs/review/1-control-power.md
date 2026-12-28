@@ -37,9 +37,9 @@ Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 - 1 (I/O1_1): `USB_IN_D-`
 - 2 (GND_2): `GND`
 - 3 (I/O2_3): `USB_IN_D+`
-- 4 (I/O2_OUT_4): `USB_D+`
+- 4 (I/O2_4): `USB_D+`
 - 5 (VBUS_5): `+3V3`
-- 6 (I/O1_OUT_6): `USB_D-`
+- 6 (I/O1_6): `USB_D-`
 
 ### J201: USB4105-GF-A
 
@@ -150,7 +150,7 @@ Footprint: `Package_SON:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm`
 - 2 (~{INT}_2): `INT_N`
 - 3 (SCL_3): `I2C1_SCL`
 - 4 (SDA_4): `I2C1_SDA`
-- 5 (GND_5): `GND`
+- 5 (VSS_5): `GND`
 - 6 (VBACKUP_6): `VBAT`
 - 7 (VDD_7): `+3V3`
 - 8 (EVI_8): `GND`
@@ -164,8 +164,8 @@ Footprint: `Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`
 - 3 (FB_3): `Net-(U207-FB)`
 - 4 (EN_4): `EN_MIP`
 - 5 (SW_5): `Net-(U207-SW)`
-- 6 (VIN_6): `+3V3`
-- 7 (EP_7): `GND`
+- 6 (VI_6): `+3V3`
+- 7 (GND_7): `GND`
 
 ### U209: TPS3840DL31DBVR
 

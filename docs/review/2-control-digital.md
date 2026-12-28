@@ -129,7 +129,7 @@ Footprint: `Tome:Hirose_FH34SRJ-40S-0.5SH`
 - 38 (Pin_38_38): `GND`
 - 39 (Pin_39_39): `SYS`
 - 40 (Pin_40_40): `GND`
-- MP (MP_MP): `GND`
+- MP (MountPin_MP): `GND`
 
 ### J205: SM03B-SRSS-TB
 
@@ -154,7 +154,7 @@ Footprint: `Connector_JST:JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal`
 - 8 (Pin_8_8): `MOD1_IO2`
 - 9 (Pin_9_9): `+3V3`
 - 10 (Pin_10_10): `GND`
-- MP (MP_MP): `GND`
+- MP (MountPin_MP): `GND`
 
 ### U1: RP2354B
 
