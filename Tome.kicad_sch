@@ -13,7 +13,7 @@
 		(comment 4 "SPDX-License-Identifier: CERN-OHL-S-2.0")
 	)
 	(lib_symbols)
-	(text "RIGHT\nRP2354B + 8MB PSRAM\nUSB-C + BQ25186 + TPS63802\nRV-3028-C7 RTC + 5V boost\nSD card\nright e-paper panel\nencoder slot\n40 pin hinge FPC"
+	(text "RIGHT\nRP2354B + 8MB PSRAM\nUSB-C + BQ25628E + TPS63802\nRV-3028-C7 RTC + 5V boost\nSD card\nright e-paper panel\nencoder slot\n40 pin hinge FPC"
 		(exclude_from_sim no)
 		(at 104.775 55.88 0)
 		(effects
@@ -23,7 +23,7 @@
 		)
 		(uuid "14b111be-d8f4-4269-a866-c3fbea75101d")
 	)
-	(text "REV F:\n- RP2354B + APS6404L 8MB QSPI PSRAM (CS1)\n- 4 layer PCBs: L1 parts/crit, L2 GND, L3 power/slow, L4 GND\n- on/hold switch + BQ25186 (I2C) + TPS63802 +\n  TPS7A2033 + TPS610997\n- passive 5.1k CC1/CC2, TUSB320 dropped to save\n  ~70uA sleep current\n- RV-3028-C7 RTC (43B EEPROM + 1Hz EXTCOMIN, TCE=0)\n- e-paper FPCs on the main boards (25V 0805 boost caps)\n- outer LS032B7DD02 memory LCD\n- standalone encoder module (10 pin JST SH, MOD_ID)\n- 40 pin 0.5mm mirror-symmetric hinge FPC, HP_MIC\n  between GNDs (J204 pin 37)"
+	(text "REV F:\n- RP2354B + APS6404L 8MB QSPI PSRAM (CS1)\n- 4 layer PCBs: L1 parts/crit, L2 GND, L3 power/slow, L4 GND\n- on/hold switch + BQ25628E (I2C) + TPS63802 +\n  TPS7A2033 + TPS610997, TPS3840 low-battery cutoff\n- passive 5.1k CC1/CC2, TUSB320 dropped to save\n  ~70uA sleep current\n- RV-3028-C7 RTC (43B EEPROM + 1Hz EXTCOMIN, TCE=0)\n- e-paper FPCs on the main boards (25V 0805 boost caps)\n- outer LS032B7DD02 memory LCD\n- standalone encoder module (10 pin JST SH, MOD_ID)\n- 40 pin 0.5mm mirror-symmetric hinge FPC, HP_MIC\n  between GNDs (J204 pin 37)"
 		(exclude_from_sim no)
 		(at 14.224 105.664 0)
 		(effects

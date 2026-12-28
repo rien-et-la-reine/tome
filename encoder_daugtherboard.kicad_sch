@@ -297,7 +297,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -347,7 +347,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -2492,7 +2492,7 @@
 			)
 		)
 	)
-	(global_label "MOD_IO1"
+	(global_label "MOD_IO2"
 		(shape input)
 		(at 66.04 88.9 180)
 		(fields_autoplaced yes)
@@ -2516,7 +2516,7 @@
 			)
 		)
 	)
-	(global_label "MOD_IO2"
+	(global_label "MOD_IO1"
 		(shape input)
 		(at 66.04 93.98 180)
 		(fields_autoplaced yes)
@@ -3157,7 +3157,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "47k"
 			(at 128.905 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3900,7 +3900,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "47k"
 			(at 173.355 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3981,7 +3981,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "47k"
 			(at 128.905 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)

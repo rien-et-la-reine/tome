@@ -1,6 +1,30 @@
 (version 1)
-(rule "Minimum clearance 1"
-	(layer "F.Cu")
-	(constraint clearance (min 0.15mm))
-	(condition "A.NetName == '+3V3'")
+
+# When several rules match, the LAST one in this file wins, so keep general rules first.
+# KiCad has no "=~" operator. One bad expression silently disables every rule in this file.
+# After any edit, use Board Setup > Custom Rules > Check Rule Syntax.
+
+(rule "Power clearance"
+	(constraint clearance (min 0.20mm))
+	(condition "A.NetClass == 'Power' && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsCourtyard('U204') && !B.intersectsCourtyard('U204')")
+)
+
+(rule "QSPI to other nets"
+	(constraint clearance (min 0.30mm))
+	(condition "A.NetClass == 'QSPI' && B.NetClass != 'QSPI' && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1')")
+)
+
+(rule "E-paper boost clearance"
+	(constraint clearance (min 0.25mm))
+	(condition "A.NetClass == 'EPD_Boost' && !A.intersectsCourtyard('J401') && !B.intersectsCourtyard('J401') && !A.intersectsCourtyard('J501') && !B.intersectsCourtyard('J501')")
+)
+
+(rule "M2 mounting hole, 5.0 mm copper keep-out"
+	(constraint hole_clearance (min 1.40mm))
+	(condition "A.memberOfFootprint('H*')")
+)
+
+(rule "USB-C connector locating pegs"
+	(constraint hole_clearance (min 0.19mm))
+	(condition "A.memberOfFootprint('J201') && B.memberOfFootprint('J201')")
 )

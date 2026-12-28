@@ -5,9 +5,9 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 ## Design intent
 
 - U1 RP2354B (QFN-80, internal 2 MB flash) with 8 MB PSRAM U2 on the shared QSPI bus, chip select on GPIO0.
-- L201 (`AOTA-B201610S3R3-101-T`) Pin 1 (polarity dot / inner winding start) connects to `VREG_LX` (`U1.63`) and Pin 2 to `+1V1` per *Hardware design with RP2350* (p. 8).
+- L201 (`AOTA-B201610S3R3-101-T`): Pin 1 (polarity dot) is on `+1V1` and Pin 2 on `VREG_LX` (`U1.63`), as in Figure 4 of *Hardware design with RP2350*.
 - SPI0 (GPIO16-23) serves both e-paper panels and the memory LCD. SPI1/PIO (GPIO8-15) is 4-bit SD.
-- Analog inputs are GPIO40-47: MOD1_ID, MOD2_ID, SENSE_VBAT and HP_MIC.
+- Analog inputs are GPIO40-47: MOD1_ID, MOD2_ID, SENSE_CC (current offered by the USB-C source) and HP_MIC.
 - MOD1_IO1/IO2 (GPIO42/43) double as UART1 TX/RX (RP2350 function F11).
 - SD power is switched by U208. SD pull-ups go to SD_3V3. Card detect is pulled up to the always-on +3V3.
 - SD card-detect and write-protect are in series: both switches close for an inserted, writable card. A locked card reads as "no card" by design so the device never runs without bookmark/checkpoint persistence. R249 (DNP) bypasses write-protect if ever needed.
@@ -216,7 +216,7 @@ Footprint: `Package_DFN_QFN:QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm`
 - 54 (GPIO43/ADC3_54): `MOD1_IO2`
 - 55 (GPIO44/ADC4_55): `MOD2_IO1`
 - 56 (GPIO45/ADC5_56): `MOD2_IO2`
-- 57 (GPIO46/ADC6_57): `SENSE_VBAT`
+- 57 (GPIO46/ADC6_57): `SENSE_CC`
 - 58 (GPIO47/ADC7_58): `HP_MIC`
 - 59 (ADC_AVDD_59): `+3V3`
 - 60 (IOVDD_60): `+3V3`
@@ -306,14 +306,14 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 | C247 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | C248 | 100n | `+3V3` | `GND` | C_0402_1005Metric | yes |
 | D209 | PESD5V0S1BL | `SD_CD` | `GND` | D_SOD-882 | yes |
-| L201 | 3.3u | `Net-(U1-VREG_LX)` | `+1V1` | L_Abracon_AOTA-B201610S_2016Metric | yes |
+| L201 | 3.3u | `+1V1` | `Net-(U1-VREG_LX)` | L_Abracon_AOTA-B201610S | yes |
 | R1 | 1k | `GND` | `Net-(R1-Pad2)` | R_0402_1005Metric | yes |
 | R210 | 1k | `Net-(R210-Pad1)` | `BOOT` | R_0402_1005Metric | yes |
 | R213 | 1k | `Net-(U1-XOUT)` | `Net-(C212-Pad1)` | R_0402_1005Metric | yes |
 | R214 | 27.4 | `USB_D-` | `Net-(U1-USB_DM)` | R_0402_1005Metric | yes |
 | R215 | 27.4 | `USB_D+` | `Net-(U1-USB_DP)` | R_0402_1005Metric | yes |
 | R216 | 33 | `Net-(U1-VREG_AVDD)` | `+3V3` | R_0402_1005Metric | yes |
-| R220 | 10k | `+3V3` | `PSRAM_CS` | R_1206_3216Metric | yes |
+| R220 | 10k | `+3V3` | `PSRAM_CS` | R_0402_1005Metric | yes |
 | R247 | 100k | `EN_SD_PWR` | `GND` | R_0402_1005Metric | yes |
 | R248 | 22R | `SD_CLK` | `Net-(J202-CLK)` | R_0402_1005Metric | yes |
 | R249 | 0R (DNP) | `Net-(J202-COMMON_SW)` | `GND` | R_0402_1005Metric | no |
@@ -338,8 +338,8 @@ Footprint: `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`
 
 Every connection in the whole design for each net this section touches. GND is omitted.
 
-- `+1V1`: C217.1, C218.1, C219.1, C220.1, C221.1, L201.2, U1.10, U1.32, U1.51, U1.65
-- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, Q204.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
+- `+1V1`: C217.1, C218.1, C219.1, C220.1, C221.1, L201.1, U1.10, U1.32, U1.51, U1.65
+- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
 - `5V_MIP`: C239.1, C240.1, C303.1, C331.1, C332.1, J204.20, J204.21, J301.20, J301.21, J303.6, J303.7, J303.8, R245.1, U207.2
 - `BOOT`: R210.2, U1.75
 - `DAC_XSMT`: R259.1, U1.38
@@ -365,7 +365,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `EN_MIP`: R243.1, U1.26, U207.4
 - `EN_SD_PWR`: R247.1, U1.12, U208.3
 - `HOLD_SENSE`: C230.1, Q205.3, R231.2, U1.80
-- `HP_MIC`: C329.1, D303.1, J204.37, J301.4, J302.1, R311.2, U1.58
+- `HP_MIC`: C329.1, D303.1, J204.37, J301.4, J302.S, R311.2, U1.58
 - `H_DAC_XSMT`: J204.8, J301.33, R259.2, R302.1, U302.17
 - `H_DISP_MOSI`: J204.32, J301.9, J303.2, J501.14, R261.2
 - `H_DISP_SCK`: J204.34, J301.7, J303.1, J501.13, R262.2
@@ -374,12 +374,12 @@ Every connection in the whole design for each net this section touches. GND is o
 - `H_I2S_DIN`: J204.7, J301.34, R264.2, U302.14
 - `H_I2S_LRCK`: J204.6, J301.35, R258.2, U302.15
 - `H_MIP_EXTCOMIN`: J204.24, J301.17, J303.4, R242.2
-- `I2C1_SCL`: R240.2, U1.4, U204.8, U206.3
-- `I2C1_SDA`: R239.2, U1.3, U204.7, U206.4
+- `I2C1_SCL`: R240.2, U1.4, U204.13, U206.3
+- `I2C1_SDA`: R239.2, U1.3, U204.12, U206.4
 - `I2S_BCK`: R257.1, U1.36
 - `I2S_DIN`: R264.1, U1.28
 - `I2S_LRCK`: R258.1, U1.37
-- `INT_N`: R241.2, U1.2, U204.9, U206.2
+- `INT_N`: R241.2, U1.2, U204.11, U206.2
 - `KEEP_PWR`: D205.2, R232.1, U1.78
 - `MIP_CS`: J204.22, J301.19, J303.3, R313.1, U1.25
 - `MIP_DISP`: J204.23, J301.18, J303.5, R314.1, U1.27
@@ -405,7 +405,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `Net-(U1-USB_DM)`: R214.2, U1.66
 - `Net-(U1-USB_DP)`: R215.2, U1.67
 - `Net-(U1-VREG_AVDD)`: C214.1, R216.1, U1.61
-- `Net-(U1-VREG_LX)`: L201.1, U1.63
+- `Net-(U1-VREG_LX)`: L201.2, U1.63
 - `Net-(U1-XIN)`: C211.1, U1.30, Y201.1
 - `Net-(U1-XOUT)`: R213.1, U1.31
 - `PSRAM_CS`: R220.2, U1.77, U2.1
@@ -417,8 +417,8 @@ Every connection in the whole design for each net this section touches. GND is o
 - `SD_D1`: D207.3, J202.8, R251.2, U1.7
 - `SD_D2`: D207.4, J202.9, R252.2, U1.8
 - `SD_D3`: D207.6, J202.1, R253.2, U1.9
-- `SENSE_VBAT`: C229.1, R227.2, R228.1, U1.57
-- `SYS`: C227.1, C228.1, C231.1, C232.1, C301.1, C304.1, C305.1, J204.2, J204.39, J301.2, J301.39, SW203.2, U204.1, U205.10, U301.1
+- `SENSE_CC`: C229.1, R227.2, R228.2, U1.57
+- `SYS`: C227.1, C228.1, C231.1, C232.1, C301.1, C304.1, C305.1, J204.2, J204.39, J301.2, J301.39, L204.2, R268.1, SW203.2, U204.9, U205.10, U301.1
 - `USB_D+`: D203.3, D203.4, J201.A6, J201.B6, R215.1
 - `USB_D-`: D203.1, D203.6, J201.A7, J201.B7, R214.1
 
@@ -468,10 +468,11 @@ Positions and sizes in mm, top view, Y pointing down.
 - 38: at (8.750, -1.25), size 0.30 x 0.80
 - 39: at (9.250, -1.25), size 0.30 x 0.80
 - 40: at (9.750, -1.25), size 0.30 x 0.80
-- MP: at (-10.75, 1.00), size 0.65 x 1.30
-- MP: at (10.75, 1.00), size 0.65 x 1.30
+- MP: at (-10.75, 1.25), size 0.40 x 0.80
+- MP: at (10.75, 1.25), size 0.40 x 0.80
 
-### L_Abracon_AOTA-B201610S_2016Metric
+## Bring-up test points, mounting holes and fiducials (control board)
 
-- 1: at (-1.00, 0.0), size 1.00 x 1.60
-- 2: at (1.00, 0.0), size 1.00 x 1.60
+- **Test points (`TestPoint_Pad_D1.0mm`, `in_bom no`):** `TP201` (`VBAT_RAW`), `TP202` (`VBAT`), `TP203` (`SYS`), `TP204` (`+3V3`), `TP205` (`+1V1`), `TP206` (`5V_MIP`), `TP207` (`SD_3V3`), `TP208` (`I2C1_SDA`), `TP209` (`I2C1_SCL`), `TP210` (`INT_N`), `TP211`–`TP214` (`GND`), plus `TP401` (`PREVGH`) and `TP402` (`PREVGL`) on `screen_right`.
+- **Mounting holes (`MountingHole_2.2mm_M2`, `in_bom no`):** `H201`–`H204` (corners, `4.0 mm` copper keepout via `Tome.kicad_dru`).
+- **Fiducials (`Fiducial_0.5mm_Mask1mm`, `in_bom no`):** `FID201`–`FID203`.

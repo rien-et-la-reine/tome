@@ -13,3 +13,6 @@ gerbers/
 *.zip
 
 .history/
+
+
+docs/etc/

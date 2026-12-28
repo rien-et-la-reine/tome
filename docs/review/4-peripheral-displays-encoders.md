@@ -4,16 +4,16 @@ Generated from the KiCad 10 netlist of the Rev F schematics. The `.kicad_sch` fi
 
 ## Design intent
 
-- Both mainboards place components on `F.Cu` (the face opposite the flush inward-facing e-paper panels). Across the clamshell hinge, `J204` (`F.Cu`, left edge facing `-X`) mates via a flat untwisted 40-pin FPC/FFC with `J301` (`F.Cu`, right edge facing `+X`), so `J301` is wired **`41 - k`** relative to `J204` (see the hinge table below).
-- `J303` is the outward-facing Sharp `LS032B7DD02` (`LD-29205C` Table 8-1 verified: `1:SCLK, 2:SI, 3:SCS, 4:EXTCOMIN, 5:DISP, 6:VDDA, 7:VDD, 8:EXTMODE, 9:VSS, 10:VSSA`). Mounted on `F.Cu` at `0 deg` (`Hirose_FH34SRJ-10S-0.5SH`, mouth at `+Y` bottom) with the LCD's short FPC folded 180 deg back under the LCD/frame recess into `J303`.
-- `J401`/`J501` are 24-pin bottom-contact `Hirose_FH12-24S-0.5SH` connectors on `F.Cu` at `0 deg` (`MP` grounded) for `GDEH0576T81` e-paper panels (`SSD2677` controller). Each panel sits reading-face-down against `B.Cu` with its FPC wrapped 180 deg around the bottom edge onto `F.Cu`, keeping Pin 1 on the left (`-X`) and flipping the gold fingers face-down onto `F.Cu`'s bottom contacts. Both panels stay on `+3V3` (deep sleep ~1 uA).
+- Both mainboards place components on `F.Cu` (the face pointing away from the e-paper panels, which are taped to separate backing plates). Across the clamshell hinge, `J204` (`F.Cu`, left edge facing `-X`) mates via a flat untwisted 40-pin FPC/FFC with `J301` (`F.Cu`, right edge facing `+X`), so `J301` is wired **`41 - k`** relative to `J204` (see the hinge table below).
+- `J303` is the outward-facing Sharp `LS032B7DD02` (`LD-29205C` Table 8-1 verified: `1:SCLK, 2:SI, 3:SCS, 4:EXTCOMIN, 5:DISP, 6:VDDA, 7:VDD, 8:EXTMODE, 9:VSS, 10:VSSA`). It sits above the LCD on `F.Cu` at `0 deg` (`Hirose_FH34SRJ-10S-0.5SH`, opening at `+Y`, facing the LCD). The LCD is mounted with its cable pointing up, straight into `J303` without a fold.
+- `J401`/`J501` are 24-pin dual-contact `Tome:Hirose_FH34SRJ-24S-0.5SH` connectors (`1.0 mm` tall, top + bottom contacts, `MP` grounded) on `F.Cu` at `±90 deg` along the outer vertical edges for `GDEH0576T81` e-paper panels (`SSD2677` controller) in portrait orientation. The footprint is numbered from the right (as Hirose draws it), which matches the panel tail once it wraps behind the board. Both panels stay on `+3V3` (deep sleep ~1 uA).
 - `J304` is the single encoder module port on the `ENC2`/`MOD2` bus, with `D305`/`D306` (`SRV05-4`) ESD protection. Each half of the device has one encoder module: `J206` serves the control half and `J304` the peripheral half.
 - Encoder slots (`J206`, `J304`) and the encoder module (`J601`) use mirror-symmetric power (`1 & 10 = GND`, `2 & 9 = +3V3`) so neither cable style can short power, and `J601` wires its signals in **`11 - k`** (`10..1`) order so standard off-the-shelf flat untwisted same-side 10-pin JST-SH cables work directly (see the encoder cable table below).
-- Encoder lines have 10k pull-ups and a `10k / 10 nF` RC filter on the module. `J602` (`SM03B-SRSS-TB`, fitted on the standard main module) matches the Raspberry Pi Debug Probe 3-pin UART cable (`1:MOD_IO1 [TX], 2:GND, 3:MOD_IO2 [RX]`).
+- Encoder lines have 47k pull-ups and a `10k / 10 nF` RC filter on the module. `J602` (`SM03B-SRSS-TB`, fitted on the standard main module) takes the Raspberry Pi Debug Probe 3-pin UART cable: `1:MOD_IO2 [RX], 2:GND, 3:MOD_IO1 [TX]`, named from the MCU's side.
 
 ## Known open items
 
-- Bench-verify `R402`/`R502` (`RESE = 2.2R` vs `0.47R`) with `GDEH0576T81` + `DESPI-C02` before assembly.
+- `R402`/`R502` = `2.2R` is confirmed by the panel datasheet's reference circuit.
 
 ## Parts
 
@@ -119,9 +119,9 @@ Footprint: `Connector_JST:JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal`
 - 10 (Pin_10_10): `GND`
 - MP (MP_MP): `GND`
 
-### J401: FPC Connector
+### J401: FH34SRJ-24S-0.5SH
 
-Footprint: `Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal`
+Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
 
 - 1 (Pin_1_1): `(no connect)`
 - 2 (Pin_2_2): `/control_side/screen_right/GDR`
@@ -149,9 +149,9 @@ Footprint: `Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal`
 - 24 (Pin_24_24): `Net-(J401-Pin_24)`
 - MP (MountPin_MP): `GND`
 
-### J501: FPC Connector
+### J501: FH34SRJ-24S-0.5SH
 
-Footprint: `Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal`
+Footprint: `Tome:Hirose_FH34SRJ-24S-0.5SH`
 
 - 1 (Pin_1_1): `(no connect)`
 - 2 (Pin_2_2): `/peripheral_side/screen_left/GDR`
@@ -199,9 +199,9 @@ Footprint: `Connector_JST:JST_SH_BM10B-SRSS-TB_1x10-1MP_P1.00mm_Vertical`
 
 Footprint: `Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal`
 
-- 1 (Pin_1_1): `MOD_IO1`
+- 1 (Pin_1_1): `MOD_IO2`
 - 2 (Pin_2_2): `GND`
-- 3 (Pin_3_3): `MOD_IO2`
+- 3 (Pin_3_3): `MOD_IO1`
 - MP (MountPin_MP): `GND`
 
 ### Q401: Si1308EDL
@@ -274,13 +274,13 @@ Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` (the 
 | R313 | 100k | `MIP_CS` | `GND` | R_0402_1005Metric | yes |
 | R314 | 100k | `MIP_DISP` | `GND` | R_0402_1005Metric | yes |
 | R315 | 100k 1% | `+3V3` | `MOD2_ID` | R_0402_1005Metric | yes |
-| R401 | 1M | `GND` | `/control_side/screen_right/GDR` | R_0805_2012Metric | yes |
+| R401 | 1M | `GND` | `/control_side/screen_right/GDR` | R_0402_1005Metric | yes |
 | R402 | 2.2 | `/control_side/screen_right/RESE` | `GND` | R_0603_1608Metric | yes |
-| R501 | 1M | `GND` | `/peripheral_side/screen_left/GDR` | R_0805_2012Metric | yes |
+| R501 | 1M | `GND` | `/peripheral_side/screen_left/GDR` | R_0402_1005Metric | yes |
 | R502 | 2.2 | `/peripheral_side/screen_left/RESE` | `GND` | R_0603_1608Metric | yes |
-| R601 | 10k | `+3V3` | `/encoder_module/ENC_A_RAW` | R_0402_1005Metric | yes |
-| R602 | 10k | `+3V3` | `/encoder_module/ENC_B_RAW` | R_0402_1005Metric | yes |
-| R603 | 10k | `+3V3` | `/encoder_module/ENC_SW_RAW` | R_0402_1005Metric | yes |
+| R601 | 47k | `+3V3` | `/encoder_module/ENC_A_RAW` | R_0402_1005Metric | yes |
+| R602 | 47k | `+3V3` | `/encoder_module/ENC_B_RAW` | R_0402_1005Metric | yes |
+| R603 | 47k | `+3V3` | `/encoder_module/ENC_SW_RAW` | R_0402_1005Metric | yes |
 | R604 | 10k | `/encoder_module/ENC_A_RAW` | `ENC_A` | R_0402_1005Metric | yes |
 | R605 | 10k | `/encoder_module/ENC_B_RAW` | `ENC_B` | R_0402_1005Metric | yes |
 | R606 | 10k | `/encoder_module/ENC_SW_RAW` | `ENC_SW` | R_0402_1005Metric | yes |
@@ -290,7 +290,7 @@ Footprint: `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` (the 
 
 Every connection in the whole design for each net this section touches. GND is omitted.
 
-- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, Q204.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
+- `+3V3`: C1.1, C2.1, C204.1, C205.1, C208.1, C209.1, C210.1, C213.1, C215.1, C216.1, C233.1, C234.1, C235.1, C236.1, C238.1, C241.1, C246.1, C247.1, C248.1, C302.1, C401.2, C407.2, C501.2, C507.2, D210.5, D211.5, D305.5, D306.5, J204.13, J204.28, J206.2, J206.9, J301.13, J301.28, J304.2, J304.9, J401.15, J401.16, J501.15, J501.16, J601.2, J601.9, L203.1, L401.1, L501.1, R216.2, R220.1, R231.1, R236.1, R238.1, R239.1, R240.1, R241.1, R255.1, R256.1, R312.1, R315.1, R601.1, R602.1, R603.1, U1.5, U1.15, U1.24, U1.29, U1.41, U1.50, U1.59, U1.60, U1.64, U1.68, U1.69, U1.76, U2.8, U205.6, U206.7, U207.6, U208.1
 - `/control_side/screen_right/GDR`: J401.2, Q401.1, R401.2
 - `/control_side/screen_right/PREVGH`: C408.2, D401.1, J401.21
 - `/control_side/screen_right/PREVGL`: C410.2, D403.2, J401.23
@@ -320,7 +320,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `ENC_B`: C602.1, J601.7, R605.2
 - `ENC_SW`: C603.1, J601.6, R606.2
 - `EN_AMP`: J204.9, J301.32, R305.1, U1.39, U303.13
-- `HP_MIC`: C329.1, D303.1, J204.37, J301.4, J302.1, R311.2, U1.58
+- `HP_MIC`: C329.1, D303.1, J204.37, J301.4, J302.S, R311.2, U1.58
 - `H_DAC_XSMT`: J204.8, J301.33, R259.2, R302.1, U302.17
 - `H_DISP_MOSI`: J204.32, J301.9, J303.2, J501.14, R261.2
 - `H_DISP_SCK`: J204.34, J301.7, J303.1, J501.13, R262.2
@@ -335,8 +335,8 @@ Every connection in the whole design for each net this section touches. GND is o
 - `MOD2_IO1`: D306.1, J204.18, J301.23, J304.7, U1.55
 - `MOD2_IO2`: D306.3, J204.19, J301.22, J304.8, U1.56
 - `MOD_ID`: J601.5, R607.1
-- `MOD_IO1`: J601.4, J602.1
-- `MOD_IO2`: J601.3, J602.3
+- `MOD_IO1`: J601.4, J602.3
+- `MOD_IO2`: J601.3, J602.1
 - `Net-(D401-A)`: C409.2, D401.2, L401.2, Q401.3
 - `Net-(D402-A)`: C409.1, D402.2, D403.1
 - `Net-(D501-A)`: C509.2, D501.2, L501.2, Q501.3
@@ -351,7 +351,7 @@ Every connection in the whole design for each net this section touches. GND is o
 - `Net-(J501-Pin_22)`: C503.2, J501.22
 - `Net-(J501-Pin_24)`: C506.2, J501.24
 - `Net-(J501-Pin_5)`: C504.2, J501.5
-- `SYS`: C227.1, C228.1, C231.1, C232.1, C301.1, C304.1, C305.1, J204.2, J204.39, J301.2, J301.39, SW203.2, U204.1, U205.10, U301.1
+- `SYS`: C227.1, C228.1, C231.1, C232.1, C301.1, C304.1, C305.1, J204.2, J204.39, J301.2, J301.39, L204.2, R268.1, SW203.2, U204.9, U205.10, U301.1
 
 ## Hinge table
 
@@ -429,8 +429,8 @@ Positions and sizes in mm, top view, Y pointing down.
 - 8: at (1.250, -1.25), size 0.30 x 0.80
 - 9: at (1.750, -1.25), size 0.30 x 0.80
 - 10: at (2.250, -1.25), size 0.30 x 0.80
-- MP: at (-3.25, 1.00), size 0.65 x 1.30
-- MP: at (3.25, 1.00), size 0.65 x 1.30
+- MP: at (-3.25, 1.25), size 0.40 x 0.80
+- MP: at (3.25, 1.25), size 0.40 x 0.80
 
 ### Hirose_FH34SRJ-40S-0.5SH
 
@@ -474,5 +474,36 @@ Positions and sizes in mm, top view, Y pointing down.
 - 38: at (8.750, -1.25), size 0.30 x 0.80
 - 39: at (9.250, -1.25), size 0.30 x 0.80
 - 40: at (9.750, -1.25), size 0.30 x 0.80
-- MP: at (-10.75, 1.00), size 0.65 x 1.30
-- MP: at (10.75, 1.00), size 0.65 x 1.30
+- MP: at (-10.75, 1.25), size 0.40 x 0.80
+- MP: at (10.75, 1.25), size 0.40 x 0.80
+
+### Hirose_FH34SRJ-24S-0.5SH
+
+Numbered like Hirose's drawing: contact 1 on the right, seen from above with the cable entering at the bottom.
+
+- 1: at (5.750, -1.25), size 0.30 x 0.80
+- 2: at (5.250, -1.25), size 0.30 x 0.80
+- 3: at (4.750, -1.25), size 0.30 x 0.80
+- 4: at (4.250, -1.25), size 0.30 x 0.80
+- 5: at (3.750, -1.25), size 0.30 x 0.80
+- 6: at (3.250, -1.25), size 0.30 x 0.80
+- 7: at (2.750, -1.25), size 0.30 x 0.80
+- 8: at (2.250, -1.25), size 0.30 x 0.80
+- 9: at (1.750, -1.25), size 0.30 x 0.80
+- 10: at (1.250, -1.25), size 0.30 x 0.80
+- 11: at (0.750, -1.25), size 0.30 x 0.80
+- 12: at (0.250, -1.25), size 0.30 x 0.80
+- 13: at (-0.250, -1.25), size 0.30 x 0.80
+- 14: at (-0.750, -1.25), size 0.30 x 0.80
+- 15: at (-1.250, -1.25), size 0.30 x 0.80
+- 16: at (-1.750, -1.25), size 0.30 x 0.80
+- 17: at (-2.250, -1.25), size 0.30 x 0.80
+- 18: at (-2.750, -1.25), size 0.30 x 0.80
+- 19: at (-3.250, -1.25), size 0.30 x 0.80
+- 20: at (-3.750, -1.25), size 0.30 x 0.80
+- 21: at (-4.250, -1.25), size 0.30 x 0.80
+- 22: at (-4.750, -1.25), size 0.30 x 0.80
+- 23: at (-5.250, -1.25), size 0.30 x 0.80
+- 24: at (-5.750, -1.25), size 0.30 x 0.80
+- MP: at (-6.75, 1.25), size 0.40 x 0.80
+- MP: at (6.75, 1.25), size 0.40 x 0.80
